@@ -1,7 +1,7 @@
 {
  "meta": {
-  "version": 8,
-  "updatedAt": "2026-10-30T09:02:05.575Z",
+  "version": 9,
+  "updatedAt": "2026-10-31T15:49:17.277Z",
   "note": "Single source for the public site. Edit through admin.html."
  },
  "site": {
@@ -145,6 +145,13 @@
       "hi": "सदस्य निर्देशिका"
      },
      "route": "#/members"
+    },
+    {
+     "label": {
+      "en": "Member businesses",
+      "hi": "सदस्य व्यवसाय"
+     },
+     "route": "#/businesses"
     }
    ]
   },
@@ -223,6 +230,10 @@
    },
    {
     "id": "president",
+    "visible": true
+   },
+   {
+    "id": "businesses",
     "visible": true
    },
    {
@@ -473,6 +484,21 @@
      "url": "https://biaventurepark.com/"
     }
    ]
+  },
+  "businesses": {
+   "eyebrow": {
+    "en": "Made in Bihar",
+    "hi": "बिहार में निर्मित"
+   },
+   "title": {
+    "en": "Member businesses",
+    "hi": "सदस्य व्यवसाय"
+   },
+   "text": {
+    "en": "Products and services from BIA member firms. Find a supplier and contact them directly.",
+    "hi": "बीआईए सदस्य इकाइयों के उत्पाद और सेवाएँ। आपूर्तिकर्ता खोजें और सीधे संपर्क करें।"
+   },
+   "count": 6
   }
  },
  "pages": {
@@ -1894,6 +1920,133 @@
    "updated": "",
    "sourceName": "",
    "listId": ""
+  },
+  "businesses": {
+   "title": {
+    "en": "Member businesses",
+    "hi": "सदस्य व्यवसाय"
+   },
+   "intro": {
+    "en": "Products and services of BIA member firms across Bihar. Find a supplier and contact them directly.",
+    "hi": "बिहार भर की बीआईए सदस्य इकाइयों के उत्पाद और सेवाएँ। आपूर्तिकर्ता खोजें और सीधे संपर्क करें।"
+   },
+   "empty": {
+    "en": "Business profiles of BIA members will appear here soon.",
+    "hi": "बीआईए सदस्यों की व्यवसाय प्रोफ़ाइल जल्द ही यहाँ दिखेंगी।"
+   },
+   "categories": [
+    {
+     "id": "manufacturing",
+     "title": {
+      "en": "Manufacturing",
+      "hi": "विनिर्माण"
+     }
+    },
+    {
+     "id": "food",
+     "title": {
+      "en": "Food processing & agro",
+      "hi": "खाद्य प्रसंस्करण एवं कृषि"
+     }
+    },
+    {
+     "id": "steel",
+     "title": {
+      "en": "Steel, metal & engineering",
+      "hi": "इस्पात, धातु एवं इंजीनियरिंग"
+     }
+    },
+    {
+     "id": "textiles",
+     "title": {
+      "en": "Textiles & garments",
+      "hi": "वस्त्र एवं परिधान"
+     }
+    },
+    {
+     "id": "building",
+     "title": {
+      "en": "Construction & building material",
+      "hi": "निर्माण एवं भवन सामग्री"
+     }
+    },
+    {
+     "id": "chemicals",
+     "title": {
+      "en": "Chemicals, plastics & pharma",
+      "hi": "रसायन, प्लास्टिक एवं फार्मा"
+     }
+    },
+    {
+     "id": "energy",
+     "title": {
+      "en": "Energy & solar",
+      "hi": "ऊर्जा एवं सौर"
+     }
+    },
+    {
+     "id": "packaging",
+     "title": {
+      "en": "Printing & packaging",
+      "hi": "मुद्रण एवं पैकेजिंग"
+     }
+    },
+    {
+     "id": "it",
+     "title": {
+      "en": "IT & electronics",
+      "hi": "आईटी एवं इलेक्ट्रॉनिक्स"
+     }
+    },
+    {
+     "id": "services",
+     "title": {
+      "en": "Professional services",
+      "hi": "पेशेवर सेवाएँ"
+     }
+    },
+    {
+     "id": "trade",
+     "title": {
+      "en": "Trade & distribution",
+      "hi": "व्यापार एवं वितरण"
+     }
+    },
+    {
+     "id": "hospitality",
+     "title": {
+      "en": "Hospitality & health",
+      "hi": "आतिथ्य एवं स्वास्थ्य"
+     }
+    },
+    {
+     "id": "other",
+     "title": {
+      "en": "Other",
+      "hi": "अन्य"
+     }
+    }
+   ],
+   "ctaTitle": {
+    "en": "Is your firm a BIA member?",
+    "hi": "क्या आपकी इकाई बीआईए की सदस्य है?"
+   },
+   "ctaText": {
+    "en": "Send your business details, logo, photos and brochure to the BIA office. BIA checks them with you before your profile goes on this page.",
+    "hi": "अपने व्यवसाय का विवरण, लोगो, तस्वीरें और ब्रोशर बीआईए कार्यालय को भेजें। आपकी प्रोफ़ाइल इस पेज पर लगाने से पहले बीआईए आपसे उनकी पुष्टि करता है।"
+   },
+   "ctaButton": {
+    "en": "Send your business details",
+    "hi": "अपने व्यवसाय का विवरण भेजें"
+   },
+   "ctaEmail": {
+    "en": "Please add our business to the Member businesses page of the BIA website.\n\nBusiness name:\nBIA membership number (if known):\nOne line about the business:\nCategory:\nCity or district:\nEstablished (year):\nProducts and services:\nContact person and designation:\nPhone:\nWhatsApp:\nEmail for enquiries:\nWebsite:\nAddress:\n\nWe are attaching our logo, a few photos and a brochure (PDF).",
+    "hi": "कृपया हमारे व्यवसाय को बीआईए वेबसाइट के सदस्य व्यवसाय पेज पर जोड़ें।\n\nव्यवसाय का नाम:\nबीआईए सदस्यता संख्या (यदि ज्ञात हो):\nव्यवसाय के बारे में एक पंक्ति:\nश्रेणी:\nशहर या ज़िला:\nस्थापना वर्ष:\nउत्पाद और सेवाएँ:\nसंपर्क व्यक्ति और पद:\nफ़ोन:\nव्हाट्सऐप:\nपूछताछ के लिए ईमेल:\nवेबसाइट:\nपता:\n\nहम अपना लोगो, कुछ तस्वीरें और ब्रोशर (PDF) संलग्न कर रहे हैं।"
+   },
+   "note": {
+    "en": "Profiles are published by BIA with each member’s consent. Details are as provided by the member.",
+    "hi": "प्रोफ़ाइल प्रत्येक सदस्य की सहमति से बीआईए द्वारा प्रकाशित की जाती हैं। विवरण सदस्य द्वारा दी गई जानकारी के अनुसार हैं।"
+   }
   }
  },
  "leadership": {
@@ -5255,6 +5408,13 @@
      "hi": "उपयोगी लिंक"
     },
     "ask": "government websites links"
+   },
+   {
+    "label": {
+     "en": "Find a supplier",
+     "hi": "आपूर्तिकर्ता खोजें"
+    },
+    "ask": "find a member business or supplier"
    }
   ],
   "fallback": {
@@ -5288,7 +5448,9 @@
    "subsidy incentive anudan अनुदान protsahan प्रोत्साहन package पैकेज",
    "land bhoomi भूमि biada बियाडा plot",
    "link links website websites portal portals site sites url लिंक वेबसाइट पोर्टल",
-   "list lists directory listing suchi soochi suchee सूची निर्देशिका"
+   "list lists directory listing suchi soochi suchee सूची निर्देशिका",
+   "business businesses vyapar vyavsay karobar karobaar व्यवसाय व्यापार कारोबार",
+   "supplier suppliers manufacturer manufacturers maker makers vendor vendors producer आपूर्तिकर्ता निर्माता"
   ],
   "faqs": [
    {
@@ -5641,6 +5803,32 @@
      "hi": "हाँ। सदस्य निर्देशिका में बीआईए की सदस्य इकाइयाँ हैं। नाम, उत्पाद, स्थान या फ़ोन नंबर से खोजें और श्रेणी से छाँटें।"
     },
     "link": "#/members"
+   },
+   {
+    "q": {
+     "en": "How can I find a member business or supplier?",
+     "hi": "सदस्य व्यवसाय या आपूर्तिकर्ता कैसे खोजें?"
+    },
+    "keywords": "business supplier manufacturer who makes buy purchase product service local source vendor showcase",
+    "action": "businesses",
+    "a": {
+     "en": "The Member businesses page shows what BIA member firms make and do, with their contacts. Tell me what you are looking for, for example “PVC pipes”, and I will look for members who offer it.",
+     "hi": "सदस्य व्यवसाय पेज पर बीआईए सदस्य इकाइयों के उत्पाद, सेवाएँ और संपर्क हैं। बताइए आप क्या ढूँढ रहे हैं, जैसे “पीवीसी पाइप”, मैं उसे देने वाले सदस्य खोजूँगा।"
+    },
+    "link": "#/businesses"
+   },
+   {
+    "q": {
+     "en": "How can my business be shown on the BIA website?",
+     "hi": "मेरा व्यवसाय बीआईए वेबसाइट पर कैसे दिखेगा?"
+    },
+    "keywords": "add my business profile listing listed show feature logo brochure photos promote advertise",
+    "action": "",
+    "a": {
+     "en": "BIA members can send their business details, logo, photos and brochure to the BIA office. BIA checks them with the member and publishes the profile under Member businesses.",
+     "hi": "बीआईए सदस्य अपने व्यवसाय का विवरण, लोगो, तस्वीरें और ब्रोशर बीआईए कार्यालय को भेज सकते हैं। बीआईए सदस्य से पुष्टि करके प्रोफ़ाइल सदस्य व्यवसाय पेज पर प्रकाशित करता है।"
+    },
+    "link": "#/businesses"
    }
   ]
  },
@@ -6264,6 +6452,126 @@
   "dirBrowse": {
    "en": "Browse the member directory",
    "hi": "सदस्य निर्देशिका देखें"
+  },
+  "bizSearch": {
+   "en": "Search products, services or names…",
+   "hi": "उत्पाद, सेवा या नाम से खोजें…"
+  },
+  "bizCity": {
+   "en": "City",
+   "hi": "शहर"
+  },
+  "bizCategory": {
+   "en": "Category",
+   "hi": "श्रेणी"
+  },
+  "bizCountAll": {
+   "en": "{n} businesses",
+   "hi": "{n} व्यवसाय"
+  },
+  "bizCountMatch": {
+   "en": "{n} of {total} businesses match",
+   "hi": "{total} में से {n} व्यवसाय मिले"
+  },
+  "bizHidden": {
+   "en": "Hidden · not published",
+   "hi": "छिपा हुआ · प्रकाशित नहीं"
+  },
+  "bizFeatured": {
+   "en": "Featured",
+   "hi": "विशेष"
+  },
+  "bizSince": {
+   "en": "Since",
+   "hi": "स्थापना"
+  },
+  "bizCall": {
+   "en": "Call",
+   "hi": "कॉल करें"
+  },
+  "bizEmail": {
+   "en": "Email",
+   "hi": "ईमेल"
+  },
+  "bizWebsite": {
+   "en": "Website",
+   "hi": "वेबसाइट"
+  },
+  "bizShare": {
+   "en": "Share",
+   "hi": "साझा करें"
+  },
+  "bizCopied": {
+   "en": "Link copied",
+   "hi": "लिंक कॉपी हुआ"
+  },
+  "bizAbout": {
+   "en": "About the business",
+   "hi": "व्यवसाय का परिचय"
+  },
+  "bizProducts": {
+   "en": "Products and services",
+   "hi": "उत्पाद और सेवाएँ"
+  },
+  "bizHighlights": {
+   "en": "Highlights",
+   "hi": "मुख्य बातें"
+  },
+  "bizPhotos": {
+   "en": "Photos",
+   "hi": "तस्वीरें"
+  },
+  "bizBrochures": {
+   "en": "Brochures and catalogues",
+   "hi": "ब्रोशर और कैटलॉग"
+  },
+  "bizContact": {
+   "en": "Contact",
+   "hi": "संपर्क"
+  },
+  "bizEnquiry": {
+   "en": "Send an enquiry",
+   "hi": "पूछताछ भेजें"
+  },
+  "bizEnquiryText": {
+   "en": "Your message opens in your email app, addressed to this business.",
+   "hi": "आपका संदेश आपके ईमेल ऐप में इस व्यवसाय के पते पर खुलेगा।"
+  },
+  "bizEnquirySend": {
+   "en": "Write to this business",
+   "hi": "इस व्यवसाय को लिखें"
+  },
+  "bizSent": {
+   "en": "Your email app has opened with your message to this business. Press send there.",
+   "hi": "आपका ईमेल ऐप इस व्यवसाय के लिए आपके संदेश के साथ खुल गया है। वहाँ भेजें दबाएँ।"
+  },
+  "bizVia": {
+   "en": "(Sent from the Bihar Industries Association website)",
+   "hi": "(बिहार इंडस्ट्रीज़ एसोसिएशन की वेबसाइट से भेजा गया)"
+  },
+  "bizWaHello": {
+   "en": "Hello, I found your business on the Bihar Industries Association website.",
+   "hi": "नमस्ते, मुझे आपका व्यवसाय बिहार इंडस्ट्रीज़ एसोसिएशन की वेबसाइट पर मिला।"
+  },
+  "bizChecked": {
+   "en": "Profile last checked with the member on",
+   "hi": "प्रोफ़ाइल की सदस्य से अंतिम पुष्टि"
+  },
+  "bizMore": {
+   "en": "More member businesses",
+   "hi": "और सदस्य व्यवसाय"
+  },
+  "bizProfile": {
+   "en": "Business profile",
+   "hi": "व्यवसाय प्रोफ़ाइल"
+  },
+  "botBizFound": {
+   "en": "These member businesses may help:",
+   "hi": "ये सदस्य व्यवसाय मदद कर सकते हैं:"
+  },
+  "botBizAll": {
+   "en": "All member businesses",
+   "hi": "सभी सदस्य व्यवसाय"
   }
  },
  "footer": {
@@ -6327,6 +6635,13 @@
        "hi": "सदस्य निर्देशिका"
       },
       "url": "#/members"
+     },
+     {
+      "label": {
+       "en": "Member businesses",
+       "hi": "सदस्य व्यवसाय"
+      },
+      "url": "#/businesses"
      },
      {
       "label": {
@@ -6399,5 +6714,6 @@
    "en": "© 2026 Bihar Industries Association. All rights reserved.",
    "hi": "© 2026 बिहार इंडस्ट्रीज़ एसोसिएशन। सर्वाधिकार सुरक्षित।"
   }
- }
+ },
+ "businesses": []
 }
