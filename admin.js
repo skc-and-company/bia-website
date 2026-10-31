@@ -55,7 +55,7 @@
   const today = () => new Date().toISOString().slice(0, 10);
   const uid = () => Math.random().toString(36).slice(2, 8);
 
-  const ROUTES = ['#/', '#/about', '#/leadership', '#/policies', '#/policies/national', '#/policies/bihar', '#/policies/gst', '#/policies/incometax', '#/membership', '#/members', '#/events', '#/news', '#/bulletin', '#/gallery', '#/initiatives', '#/links', '#/contact'];
+  const ROUTES = ['#/', '#/about', '#/leadership', '#/policies', '#/policies/national', '#/policies/bihar', '#/policies/gst', '#/policies/incometax', '#/membership', '#/members', '#/businesses', '#/events', '#/news', '#/bulletin', '#/gallery', '#/initiatives', '#/links', '#/contact'];
   const FONT_OPTS = () => Object.keys(window.BIA_FONTS || {});
   const SOCIAL = ['Facebook', 'X', 'YouTube', 'Instagram', 'LinkedIn', 'WhatsApp'];
   const ICONS = [['skill', 'Computer / skills'], ['outreach', 'Map / outreach'], ['startup', 'Rocket / startups'], ['expo', 'Building / exhibition'], ['award', 'Award'], ['lecture', 'Microphone / lecture'], ['users', 'People']];
@@ -65,8 +65,9 @@
   const NEWS_CATS = () => Object.entries(S.c.pages.news.categories || {}).map(([k, v]) => [k, v.en || k]);
   const ROLES_OB = [['president', 'President'], ['vp', 'Vice President'], ['sg', 'Secretary General'], ['treasurer', 'Treasurer']];
   const ROLES_C = [['mentor', 'Mentor'], ['chairman', 'Chair'], ['cochair', 'Co-chair'], ['convener', 'Convener'], ['coconvener', 'Co-convener'], ['member', 'Member']];
-  const BOT_ACTIONS = [['', 'Plain answer'], ['fees', 'Fee calculator'], ['latest:all', 'Latest documents (all)'], ['latest:national', 'Latest national policy items'], ['latest:bihar', 'Latest Bihar policy items'], ['latest:gst', 'Latest GST items'], ['latest:incometax', 'Latest income-tax items'], ['newpolicy', 'New National Policy status'], ['events', 'Events calendar'], ['contact', 'Office contacts']];
-  const HOME_SECTIONS = { hero: 'Hero photo slideshow', stats: 'Key numbers', updates: 'Policy updates', president: 'President’s message', news: 'Recent news', membership: 'Membership band', events: 'Events calendar', bulletin: 'Bulletin', initiatives: 'Initiatives', partners: 'Affiliations' };
+  const BOT_ACTIONS = [['', 'Plain answer'], ['fees', 'Fee calculator'], ['latest:all', 'Latest documents (all)'], ['latest:national', 'Latest national policy items'], ['latest:bihar', 'Latest Bihar policy items'], ['latest:gst', 'Latest GST items'], ['latest:incometax', 'Latest income-tax items'], ['newpolicy', 'New National Policy status'], ['events', 'Events calendar'], ['contact', 'Office contacts'], ['businesses', 'Member businesses that match the question']];
+  const HOME_SECTIONS = { hero: 'Hero photo slideshow', stats: 'Key numbers', updates: 'Policy updates', president: 'President’s message', news: 'Recent news', membership: 'Membership band', businesses: 'Member businesses', events: 'Events calendar', bulletin: 'Bulletin', initiatives: 'Initiatives', partners: 'Affiliations' };
+  const BIZ_CATS = () => (((S.c.pages || {}).businesses || {}).categories || []).map((c) => [c.id, (c.title && c.title.en) || c.id]);
   const colors = (k, l) => OBJ(k, l, [COLOR('brand', 'Brand blue (logo, buttons)'), COLOR('accent', 'Accent (marigold)'), COLOR('navy', 'Navy bands (top bar, page headers, footer)'), COLOR('bg', 'Page background'), COLOR('surface', 'Cards'), COLOR('text', 'Text')]);
   const cta = (k, l) => OBJ(k, l, [I('label', 'Button text'), TX('link', 'Opens', { routes: true })]);
 
@@ -143,6 +144,32 @@
       { k: 'pages.directory', t: 'memberdir', l: 'Member list' },
       OBJ('pages.directory', 'Page text', [I('title', 'Title'), IL('intro', 'Introduction'), IL('empty', 'Shown until a list is published'), IL('note', 'Note at the bottom')]),
     ] },
+    { id: 'businesses', label: 'Member businesses', route: '#/businesses', lead: 'Business profiles of BIA members: what they make or do, photos, brochures and how to reach them. Only BIA adds them. A new profile stays hidden until “Show on the website” is switched on and you publish.', fields: [
+      LIST('businesses', 'Business profiles', [
+        BOOL('show', 'Show on the website', { h: 'While this is off, the profile stays on this computer only and is never published. Switch it on once the member has approved it.' }),
+        BOOL('featured', 'Feature on the home page'),
+        I('name', 'Business name'), I('tagline', 'One line about the business'),
+        SEL('category', 'Category', BIZ_CATS), I('city', 'City or district'), TX('since', 'Established (year)', { ph: '1998' }),
+        IMG('logo', 'Logo', { h: 'A square logo on a white or clear background looks best.' }), IMG('cover', 'Cover photo (optional)', { h: 'A wide photo of the factory, shop or products.' }),
+        IL('about', 'About the business', { rows: 6, h: 'Leave a blank line between paragraphs.' }),
+        STRS('products', 'Products and services', 'i18n'), STRS('highlights', 'Highlights (certificates, exports, capacity, clients)', 'i18n'),
+        STRS('photos', 'Photos', 'img'),
+        LIST('brochures', 'Brochures and catalogues', [I('label', 'Label'), FILE('url', 'File (PDF)')], { make: () => ({ label: L2('Brochure', 'ब्रोशर'), url: '' }) }),
+        OBJ('contact', 'Contact', [I('person', 'Contact person'), I('role', 'Designation'), TX('phone', 'Phone', { h: 'More than one? Separate them with commas.' }), TX('whatsapp', 'WhatsApp number', { h: 'With country code, digits only, e.g. 919876543210.' }),
+          TX('email', 'Email', { h: 'Enquiries sent from the profile go to this address.' }), TX('website', 'Website'), IL('address', 'Address'), TX('mapLink', 'Map link')]),
+        LIST('social', 'Social media', [SEL('name', 'Network', SOCIAL), TX('url', 'Link')], { title: (x) => x.name, make: () => ({ name: 'Facebook', url: '' }) }),
+        TX('id', 'Web address (optional)', { h: 'Letters, numbers and dashes. Leave empty to make it from the business name.' }),
+        DATE('updated', 'Profile last checked with the member'),
+      ], { search: true, title: (x) => (x.name && x.name.en) || 'New business', sub: (x) => (x.show === false ? '● Hidden · not published' : '✓ On the website') + (x.featured ? ' · Featured' : ''),
+        onOpen: (x, i) => { const b = window.BIA.bizList(S.c, true)[i]; if (b) pv('bia:go', { route: '#/businesses/' + b._id }); },
+        make: () => ({ show: false, featured: false, name: L2('New business', 'नया व्यवसाय'), tagline: L2(), category: (BIZ_CATS()[0] || [''])[0], city: L2('Patna', 'पटना'), since: '', logo: '', cover: '', about: L2(), products: [], highlights: [], photos: [], brochures: [],
+          contact: { person: L2(), role: L2(), phone: '', whatsapp: '', email: '', website: '', address: L2(), mapLink: '' }, social: [], id: '', updated: today() }) }),
+      OBJ('pages.businesses', 'Page text', [I('title', 'Title'), IL('intro', 'Introduction'), IL('empty', 'Shown until a profile is published'),
+        LIST('categories', 'Categories', [TX('id', 'Short id (no spaces)'), I('title', 'Category')], { title: (x) => x.title.en, make: () => ({ id: 'cat-' + uid(), title: L2('New category', 'नई श्रेणी') }) }),
+        I('ctaTitle', 'Box for members: title'), IL('ctaText', 'Box for members: text'), I('ctaButton', 'Box for members: button'),
+        IL('ctaEmail', 'Email the button starts', { rows: 8, h: 'The button opens an email to BIA with this text, for the member to fill in.' }), IL('note', 'Note at the bottom')]),
+      OBJ('home.businesses', 'Home page section', [I('eyebrow', 'Small heading'), I('title', 'Title'), IL('text', 'Text'), NUM('count', 'How many profiles to show', { min: 3, max: 12 })]),
+    ] },
     { id: 'events', label: 'Events', route: '#/events', lead: 'Add upcoming events; they appear on the home page and the Events page until their date passes.', fields: [
       OBJ('pages.events', 'Events page', [I('title', 'Title'), IL('intro', 'Introduction'),
         LIST('upcoming', 'Upcoming events', [I('title', 'Event'), DATE('date', 'Date'), DATE('endDate', 'End date (optional)'), I('venue', 'Venue'), IL('text', 'Details'), TX('registerLink', 'Registration link (optional)')],
@@ -200,7 +227,7 @@
       case 'bool': {
         const inp = h('input', { type: 'checkbox' }); inp.checked = get(path) !== false && get(path) != null ? !!get(path) : false;
         inp.addEventListener('change', () => { set(path, inp.checked); changed(); });
-        return h('div', { class: 'f' }, h('label', { class: 'switch' }, inp, f.l));
+        return h('div', { class: 'f' }, h('label', { class: 'switch' }, inp, f.l), f.h ? h('span', { class: 'hint', text: f.h }) : null);
       }
       case 'sel': {
         const opts = (typeof f.opts === 'function' ? f.opts() : f.opts).map((o) => (Array.isArray(o) ? o : [o, o]));
@@ -339,9 +366,10 @@
         d.dataset.search = JSON.stringify(x).toLowerCase();
         let built = false;
         const build = () => { if (built) return; built = true; d.append(h('div', { class: 'body' }, f.fields.map((ff) => field(ff, path.concat(i))))); };
-        d.addEventListener('toggle', () => { if (d.open) build(); });
-        d.addEventListener('input', () => { t.firstChild.textContent = itemTitle(f, get(path)[i], i); });
-        if (i === openIdx) { d.open = true; build(); }
+        d.addEventListener('toggle', () => { if (d.open) { build(); if (f.onOpen) f.onOpen(get(path)[i], i); } });
+        const upd = () => { t.firstChild.textContent = itemTitle(f, get(path)[i], i); const sm = t.querySelector('small'); if (sm && f.sub) sm.textContent = f.sub(get(path)[i]); if (f.onOpen && d.open) f.onOpen(get(path)[i], i); };
+        d.addEventListener('input', upd); d.addEventListener('change', upd);
+        if (i === openIdx) { d.open = true; build(); if (f.onOpen) f.onOpen(x, i); }
         items.append(d);
       });
       q.addEventListener('input', () => { const k = q.value.trim().toLowerCase(); $$('details.it', items).forEach((d) => { d.hidden = k && !d.dataset.search.includes(k); }); });
@@ -623,16 +651,20 @@
   function restore(json) { S.c = JSON.parse(json); S.committed = json; S.dirty = true; openGroup(S.group); saveDraft(); sendPreview(); status(); undoState(); }
   $('#undoBtn').addEventListener('click', () => { commitHistory(); if (!S.hist.length) return; S.fut.push(S.committed); restore(S.hist.pop()); toast('Undone'); });
   $('#redoBtn').addEventListener('click', () => { if (!S.fut.length) return; S.hist.push(S.committed); restore(S.fut.pop()); toast('Redone'); });
+  // Business profiles with "Show on the website" off are never published: they stay in this browser only.
+  const publicPart = (c) => (Array.isArray(c.businesses) && c.businesses.some((b) => b.show === false) ? { ...c, businesses: c.businesses.filter((b) => b.show !== false) } : c);
+  const hiddenCount = (c) => (c.businesses || []).filter((b) => b.show === false).length;
   async function saveDraft() {
-    if (S.pub) S.dirty = JSON.stringify(S.c) !== S.pubJSON;
-    try { await idb.set('draft', { content: S.c, baseVersion: S.base, dirty: S.dirty, savedAt: new Date().toISOString() }); } catch (e) { toast('Could not save on this device: ' + e.message); }
+    if (S.pub) S.dirty = JSON.stringify(publicPart(S.c)) !== S.pubJSON;
+    try { await idb.set('draft', { content: S.c, baseVersion: S.base, dirty: S.dirty, hidden: hiddenCount(S.c), savedAt: new Date().toISOString() }); } catch (e) { toast('Could not save on this device: ' + e.message); }
     if (bc) bc.postMessage('updated');
     status();
   }
   function status(text, cls) {
     const st = $('#status');
     st.className = 'pill' + (cls ? ' ' + cls : S.dirty ? ' dirty' : ' ok');
-    st.textContent = text || (S.dirty ? '● Unpublished changes · saved on this device' : '✓ Everything is published');
+    const n = S.c ? hiddenCount(S.c) : 0;
+    st.textContent = text || (S.dirty ? '● Unpublished changes · saved on this device' : '✓ Everything is published' + (n ? ` · ${n} hidden profile${n > 1 ? 's' : ''} kept on this computer` : ''));
   }
   const frame = () => $('#pv').contentWindow;
   function pv(type, extra) { try { frame().postMessage({ type, ...extra }, location.origin); } catch {} }
@@ -693,7 +725,7 @@
     } });
     return [
       h('section', { class: 'card' }, h('h2', { text: 'Publish your changes' }),
-        h('p', { class: 'h', text: 'Your edits are saved on this device as you type and already show in the preview and on the public site in this browser. Publishing sends them to GitHub, and everyone sees them in about a minute.' }),
+        h('p', { class: 'h', text: 'Your edits are saved on this device as you type and already show in the preview and on the public site in this browser. Publishing sends them to GitHub, and everyone sees them in about a minute. Business profiles that are switched off are never published.' }),
         h('div', { class: 'row' }, h('button', { class: 'btn pri', type: 'button', text: 'Publish now', onclick: () => publish() }), h('a', { class: 'btn', href: pages, target: '_blank', rel: 'noopener', text: 'Open live site ↗' })), logEl),
       h('section', { class: 'card' }, h('h2', { text: 'GitHub connection' }),
         h('p', { class: 'h', text: 'Publishing writes to the website’s GitHub repository, so this browser needs a GitHub publish key once. The key stays in this browser only; it is never put on the website.' }),
@@ -744,7 +776,9 @@
         logEl.append(h('button', { class: 'btn warn', type: 'button', text: 'Publish anyway', onclick: () => { publishing = false; publish(true); } }));
         throw Object.assign(new Error('stopped'), { quiet: true });
       }
-      const ups = uploadsIn(S.c), map = new Map(), tree = [], done = [];
+      const pubC = publicPart(S.c);
+      if (pubC !== S.c) log(`${hiddenCount(S.c)} hidden business profile(s) stay on this computer and are not published.`);
+      const ups = uploadsIn(pubC), map = new Map(), tree = [], done = [];
       for (const [refStr, u] of ups) {
         const rec = await idb.get('upload:' + u.id);
         if (!rec) { log(`Missing upload ${u.name}; skipped.`, 'err'); continue; }
@@ -754,7 +788,7 @@
         tree.push({ path, mode: '100644', type: 'blob', sha: b.sha }); map.set(refStr, path); done.push(u.id);
       }
       const version = Math.max(remoteV, S.base) + 1;
-      const out = replaceDeep(S.c, map);
+      const out = replaceDeep(pubC, map);
       out.meta = { ...(out.meta || {}), version, updatedAt: new Date().toISOString() };
       log('Saving content…');
       const cb = await api('/git/blobs', { method: 'POST', body: JSON.stringify({ content: utf8b64(JSON.stringify(out, null, 1)), encoding: 'base64' }) });
@@ -763,7 +797,8 @@
       const cm = await api('/git/commits', { method: 'POST', body: JSON.stringify({ message: `Update site content (version ${version}) from the admin panel`, tree: t.sha, parents: [ref.object.sha] }) });
       await api(`/git/refs/heads/${c.branch}`, { method: 'PATCH', body: JSON.stringify({ sha: cm.sha }) });
       log(`Published version ${version}. GitHub Pages is updating the live site…`, 'ok');
-      S.c = out; S.pub = clone(out); S.pubJSON = JSON.stringify(out); S.base = version; S.dirty = false; S.committed = JSON.stringify(S.c);
+      const kept = replaceDeep(S.c, map); kept.meta = out.meta; // hidden profiles stay in the editor
+      S.c = kept; S.pub = clone(out); S.pubJSON = JSON.stringify(out); S.base = version; S.dirty = false; S.committed = JSON.stringify(S.c);
       await saveDraft(); for (const id of done) await idb.del('upload:' + id);
       // older copies of the member directory made while editing are no longer needed
       try {
@@ -796,7 +831,14 @@
     try { S.pub = await fetchPublished(); S.pubJSON = JSON.stringify(S.pub); } catch (e) { $('#editor').innerHTML = '<p>Could not load content.json. Check your connection and reload.</p>'; return; }
     const d = await idb.get('draft').catch(() => null);
     if (d && d.dirty && d.content) { S.c = d.content; S.base = d.baseVersion || 0; S.dirty = true; }
-    else { S.c = clone(S.pub); S.base = (S.pub.meta || {}).version || 0; S.dirty = false; }
+    else {
+      S.c = clone(S.pub); S.base = (S.pub.meta || {}).version || 0; S.dirty = false;
+      // hidden business profiles live only in this browser: bring them back next to the published content
+      const hid = d && d.content && Array.isArray(d.content.businesses) ? d.content.businesses.filter((b) => b.show === false) : [];
+      const names = new Set((S.c.businesses || []).map((b) => ((b.name || {}).en || '').toLowerCase()));
+      const add = hid.filter((b) => !names.has(((b.name || {}).en || '').toLowerCase()));
+      if (add.length) S.c.businesses = [...(S.c.businesses || []), ...add];
+    }
     S.committed = JSON.stringify(S.c);
     document.body.append(h('datalist', { id: 'routes' }, ROUTES.map((r) => h('option', { value: r }))));
     let g = 'site'; try { g = sessionStorage.getItem('bia.admin.group') || 'site'; } catch {}

@@ -67,7 +67,22 @@
         .replace(/\n/g, '<br>') + '</p>').join('');
   }
 
-  window.BIA = { idb, fetchPublished, preloadUploads, asset, t, esc, md };
+  /* Member businesses. A profile's web address (#/businesses/<id>) is its id, or made from its name when the id is
+     empty. Profiles switched off in the admin are never published, and are left out here unless `all` is set. */
+  const slug = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+  function bizList(c, all) {
+    const seen = new Map();
+    return (c.businesses || []).map((b) => {
+      let id = slug(b.id) || slug(t(b.name, 'en')) || 'business';
+      const n = seen.get(id) || 0; seen.set(id, n + 1); if (n) id += '-' + (n + 1);
+      return { ...b, _id: id };
+    }).filter((b) => all || b.show !== false);
+  }
+  // A firm's name without punctuation and words like Pvt. Ltd., so the member list and a profile can be matched.
+  const BIZ_STOP = new Set('m s the pvt private ltd limited llp co company and inc corp corporation'.split(' '));
+  const bizKey = (s) => String(s || '').toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9ऀ-ॿ]+/g, ' ').split(' ').filter((w) => w && !BIZ_STOP.has(w)).join(' ');
+
+  window.BIA = { idb, fetchPublished, preloadUploads, asset, t, esc, md, slug, bizList, bizKey };
   // Google Fonts that cover both Devanagari and Latin, with the weights each one offers.
   window.BIA_FONTS = {
     'Eczar': 'wght@400..800', 'Tiro Devanagari Hindi': '', 'Rozha One': '', 'Yatra One': '', 'Noto Serif Devanagari': 'wght@400..800', 'Martel': 'wght@300;400;600;700;800',

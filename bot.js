@@ -1,7 +1,8 @@
 /* Chanakya (चाणक्य) — BIA's question-and-answer guide.
    Runs entirely in the visitor's browser. No API, no outside service: it matches the question against the
    FAQ list in content.json (English, Hindi and Hinglish, with spelling tolerance) and can work out fees and
-   list the latest documents straight from the site's own data. */
+   list the latest documents straight from the site's own data. It also finds member businesses by what they make
+   or do ("who makes PVC pipes?"), from the profiles BIA has published. */
 (function () {
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const tr = (v, l) => (v == null ? '' : typeof v === 'string' ? v : v[l] || v.en || v.hi || '');
@@ -179,6 +180,8 @@
     const th = +C().bot.threshold || 0.34;
     const best = res[0];
     if (!best || best.s < th) {
+      const biz = bizMatches(q);
+      if (biz.length) { push('bm', `<p>${esc(U('botBizFound'))}</p>${bizButtons(biz, l)}`); return; }
       const sug = res.filter((r) => r.s >= 0.12).slice(0, 3);
       push('bm', `<p>${esc(tr(C().bot.fallback, l))}</p>${sug.length ? `<p><small>${esc(U('botMaybe'))}</small></p><div class="acts">${sug.map((r) => `<button type="button" data-ask="${esc(tr(r.f.q, l))}">${esc(tr(r.f.q, l))}</button>`).join('')}</div>` : ''}${contactHTML(l)}`);
       return;
@@ -191,7 +194,8 @@
     else if (act === 'newpolicy') extra = newPolicy(l);
     else if (act === 'events') extra = events(l);
     else if (act === 'contact') extra = contactHTML(l);
-    push('bm', `<p>${esc(tr(f.a, l))}</p>${extra}${act === 'fees' ? '' : `<div class="acts">${pageBtn(f.link, l)}</div>`}`);
+    else if (act === 'businesses') { const biz = bizMatches(q); if (biz.length) extra = `<p><small>${esc(U('botBizFound'))}</small></p>${bizButtons(biz, l)}`; }
+    push('bm', `<p>${esc(tr(f.a, l))}</p>${extra}${act === 'fees' || (act === 'businesses' && extra) ? '' : `<div class="acts">${pageBtn(f.link, l)}</div>`}`);
   }
 
   /* ---------------------------------------------------------------- answers built from the site's own data */
@@ -229,6 +233,26 @@
     if (up.length) return `<ul>${up.slice(0, 3).map((e) => `<li><b>${esc(tr(e.title, l))}</b><br><small>${esc(fmt(e.date, l))} · ${esc(tr(e.venue, l))}</small></li>`).join('')}</ul>`;
     return `<p><small>${esc(U('noUpcoming'))}</small></p><ul>${(C().pages.events.annual || []).map((a) => `<li><b>${esc(tr(a.name, l))}</b> · <small>${esc(tr(a.when, l))}</small></li>`).join('')}</ul>`;
   }
+  // Member businesses whose name, products, category or place match the question's words.
+  const BIZ_GENERIC = new Set(('business businesses company companies firm firms member members supplier suppliers manufacturer manufacturers maker makers make makes made making ' +
+    'sell sells seller sellers dealer dealers distributor buy need want find search who where list show bihar industry industries unit units product products service services ' +
+    'contact number phone wala wale wali vala kaun kon milega milta milegi bechta banata banate vyapar vyapari व्यवसाय कंपनी उत्पाद').split(' '));
+  function bizMatches(q) {
+    const words = norm(q).split(' ').filter((w) => w.length > 2 && !STOP.has(w) && !BIZ_GENERIC.has(w));
+    if (!words.length || !window.BIA || !window.BIA.bizList) return [];
+    const cats = new Map(((C().pages.businesses || {}).categories || []).map((c) => [c.id, c.title]));
+    return window.BIA.bizList(C()).map((b) => {
+      const hay = new Set(norm([b.name, b.tagline, b.city, cats.get(b.category), ...(b.products || [])].map((v) => [tr(v, 'en'), tr(v, 'hi')].join(' ')).join(' ')).split(' ').filter(Boolean));
+      let n = 0;
+      words.forEach((w) => {
+        if (hay.has(w)) { n += 1; return; }
+        let best = 0; hay.forEach((x) => { if (x.length > 3 && w.length > 3 && (x.startsWith(w) || w.startsWith(x))) best = Math.max(best, 0.85); else if (x.length > 3) best = Math.max(best, sim(w, x) >= 0.55 ? 0.6 : 0); });
+        n += best;
+      });
+      return { b, s: n / words.length };
+    }).filter((r) => r.s >= 0.5).sort((a, b) => b.s - a.s).slice(0, 4);
+  }
+  const bizButtons = (list, l) => `<div class="acts">${list.map((r) => `<button type="button" data-go="#/businesses/${esc(r.b._id)}">${esc(tr(r.b.name, l))} →</button>`).join('')}<button type="button" data-go="#/businesses">${esc(U('botBizAll'))} →</button></div>`;
   function contactHTML(l) {
     const s = C().site;
     return `<p style="margin-top:8px">${esc(tr(s.address, l))}<br>${s.phone ? `<a href="tel:${esc(s.phone.replace(/\s/g, ''))}">${esc(s.phone)}</a>` : ''}${s.email ? `<br><a href="mailto:${esc(s.email)}">${esc(s.email)}</a>` : ''}</p><div class="acts">${s.mapLink ? `<a href="${esc(s.mapLink)}" target="_blank" rel="noopener">${esc(U('directions'))} ↗</a>` : ''}<button type="button" data-go="#/contact">${esc(U('contactUs'))} →</button></div>`;

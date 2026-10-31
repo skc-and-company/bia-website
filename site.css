@@ -566,3 +566,81 @@ mark { background: color-mix(in oklab, var(--accent) 38%, transparent); color: i
 .dir-empty p { max-width: 48ch; margin: 0; font-size: 1.05rem; color: var(--text); }
 @media (max-width: 640px) { .dir-tools .select { flex: 1 1 100%; } .dir-card dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 .dir-card a[href^="tel:"], .dir-table a[href^="tel:"] { white-space: nowrap; }
+
+/* member businesses */
+.biz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 18px; }
+.biz-card { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--text); padding: 22px; overflow: hidden; }
+.biz-card .biz-cover { display: block; margin: -22px -22px 0; height: 132px; background: var(--tint); overflow: hidden; }
+.biz-card .biz-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.biz-card:hover .biz-cover img { transform: scale(1.04); }
+.biz-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.biz-card.has-cover .biz-top { margin-top: -34px; }
+.biz-flags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.biz-logo { width: 64px; height: 64px; flex: none; border-radius: 14px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; box-shadow: var(--shadow); }
+.biz-logo img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+.biz-logo b { font: 700 1.3rem/1 var(--font-display); color: #2E3092; }
+.biz-logo.lg { width: 104px; height: 104px; border-radius: 20px; border: 0; }
+.biz-logo.lg img { padding: 10px; }
+.biz-logo.lg b { font-size: 2rem; }
+.biz-cat { font: 600 .74rem/1.3 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }
+html[lang="hi"] .biz-cat { letter-spacing: 0; font-size: .86rem; }
+.biz-card h3 { font-size: 1.14rem; line-height: 1.35; margin: 0; }
+.biz-card p { margin: 0; color: var(--muted); font-size: .96rem; line-height: 1.5; }
+.biz-card:hover h3 { color: var(--link); }
+.biz-meta { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); font-size: .88rem; }
+.biz-meta span { display: inline-flex; align-items: center; gap: 5px; }
+.biz-meta svg { width: 15px; height: 15px; }
+.biz-feat, .biz-hidden { font: 600 .72rem/1 var(--font-display); padding: 5px 9px; border-radius: 999px; white-space: nowrap; }
+.biz-feat { background: color-mix(in oklab, var(--accent) 22%, var(--surface)); color: var(--accent-ink); }
+.biz-hidden { background: #FBE9E5; color: #8B2A1B; display: inline-block; }
+.biz-cats { margin-top: 18px; }
+.biz-tools { margin-top: 0; }
+.biz-band h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.biz-band p { margin-bottom: 0; }
+/* home showcase */
+.biz-home { background: var(--navy); color: #fff; }
+.biz-home h2 { color: #fff; }
+.biz-home .sec-head p { color: #D8DAF0; }
+.biz-home .biz-card { border-color: transparent; }
+/* profile */
+.biz-head .wrap { padding-bottom: clamp(40px, 5vw, 56px); }
+.biz-id { display: flex; gap: clamp(18px, 3vw, 28px); align-items: center; }
+.biz-id h1 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
+.biz-id p { margin: 10px 0 0; }
+.biz-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px !important; }
+.biz-chips span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: rgb(255 255 255 / .1); color: #E8E9F6; font-size: .9rem; }
+.biz-chips svg { width: 15px; height: 15px; }
+.biz-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.biz-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.biz-main > h2 { font-size: 1.5rem; margin: 34px 0 14px; }
+.biz-main > h2:first-child, .biz-main > .biz-hero + h2 { margin-top: 0; }
+.biz-hero { aspect-ratio: 16 / 9; border-radius: 14px; margin-bottom: 32px; box-shadow: var(--shadow); }
+.biz-products { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.biz-products li { padding: 8px 14px; border-radius: 999px; background: var(--tint); color: var(--text); font-weight: 500; }
+.biz-high { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.biz-high li { display: flex; gap: 12px; align-items: flex-start; }
+.biz-high .tk { flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--accent-soft); color: var(--accent-ink); display: grid; place-items: center; }
+.biz-high .tk svg { width: 16px; height: 16px; }
+.biz-side { display: grid; gap: 18px; position: sticky; top: 96px; }
+.biz-contact h2 { font-size: 1.3rem; margin-bottom: 14px; }
+.biz-person { margin: 0 0 14px; display: grid; }
+.biz-person span { color: var(--muted); font-size: .95rem; }
+.biz-contact dl { margin: 0; display: grid; gap: 12px; }
+.biz-contact dl > div { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; }
+.biz-contact dt { color: var(--muted); padding-top: 2px; }
+.biz-contact dt svg { width: 18px; height: 18px; }
+.biz-contact dd { margin: 0; overflow-wrap: anywhere; line-height: 1.55; }
+.biz-contact dd a { color: var(--link); text-decoration: none; }
+.biz-contact dd a:hover { text-decoration: underline; }
+.biz-contact dd .link-arrow { font-size: .92rem; margin-top: 4px; }
+.biz-contact dd .link-arrow svg { width: 14px; height: 14px; }
+.biz-social a { background: var(--soft); color: var(--text); }
+.biz-social a:hover { background: var(--tint); color: var(--link); }
+.biz-enquiry h3 { font-size: 1.2rem; }
+.biz-enquiry > p { margin: 6px 0 16px; font-size: .95rem; }
+.biz-enquiry form { display: grid; gap: 12px; }
+.biz-enquiry .btn { justify-self: start; }
+.dir-biz { font-size: .95rem; margin-top: 2px; color: var(--link); }
+.dir-table td a { font-weight: 600; }
+@media (max-width: 900px) { .biz-layout { grid-template-columns: minmax(0, 1fr); } .biz-side { position: static; } }
+@media (max-width: 560px) { .biz-id { flex-direction: column; align-items: flex-start; } .biz-logo.lg { width: 84px; height: 84px; } .biz-actions .btn { flex: 1 1 auto; justify-content: center; } }

@@ -29,6 +29,8 @@
     startup: '<path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M14 4c3-1 6-1 6-1s0 3-1 6l-6 6-5-5z"/><circle cx="15" cy="9" r="1.5"/>',
     expo: '<path d="M3 20h18M4 20V11l8-6 8 6v9M9 20v-5h6v5"/>', award: '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>',
     lecture: '<path d="M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
     users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
     Facebook: '<path fill="currentColor" stroke="none" d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/>',
     X: '<path fill="currentColor" stroke="none" d="M4 4h4.5l4 5.6L17 4h3l-6.1 7.3L20.5 20H16l-4.4-6.1L6.5 20h-3l6.7-8z"/>',
@@ -231,6 +233,13 @@
     initiatives(s) {
       return `<section class="section tint"><div class="wrap"><div class="sec-head"><div>${eyebrow(s.eyebrow)}<h2>${esc(T(s.title))}</h2></div><a class="btn btn-line sm" href="#/initiatives">${esc(U('viewAll'))}</a></div>
         <div class="ini">${(C.pages.initiatives.items || []).slice(0, 6).map(iniCard).join('')}</div></div></section>`;
+    },
+    businesses(s) {
+      if (!C.pages.businesses) return '';
+      const all = bizAll(); if (!all.length) return '';
+      const feat = all.filter((b) => b.featured), items = (feat.length ? feat : all).slice(0, +s.count || 6);
+      return `<section class="section biz-home on-dark"><div class="wrap"><div class="sec-head"><div>${eyebrow(s.eyebrow)}<h2>${esc(T(s.title))}</h2>${T(s.text) ? `<p>${esc(T(s.text))}</p>` : ''}</div><a class="btn btn-ghost sm" href="#/businesses">${esc(U('viewAll'))}${arrow}</a></div>
+        <div class="biz-grid">${items.map(bizCard).join('')}</div></div></section>`;
     },
     partners(s) {
       if (!(s.items || []).length) return '';
@@ -498,6 +507,25 @@
         after() { if (has) bindDirectory(pg, cols, titleCol, filters); } };
     },
 
+    businesses(id) {
+      const pg = C.pages.businesses;
+      if (!pg) return notFound();
+      if (id) return bizProfile(id);
+      const list = bizAll();
+      const cats = (pg.categories || []).filter((c) => list.some((b) => b.category === c.id));
+      const cities = [...new Set(list.map((b) => T(b.city)).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+      return { title: T(pg.title), html: pageHead(T(pg.title), T(pg.intro), [{ label: T((C.pages.membership || {}).title), href: '#/membership' }, { label: T(pg.title) }]) + `
+        <section class="section" style="padding-top:clamp(28px,4vw,40px)"><div class="wrap">
+        ${list.length ? `<div class="toolbar biz-tools"><label class="search"><span class="sr">${esc(U('bizSearch'))}</span>${ic('search')}<input class="input" id="bizQ" type="search" placeholder="${esc(U('bizSearch'))}" autocomplete="off"></label>
+            ${cities.length > 1 ? `<select class="select" id="bizCity" aria-label="${esc(U('bizCity'))}"><option value="">${esc(U('bizCity'))}: ${esc(U('all'))}</option>${cities.map((c) => `<option>${esc(c)}</option>`).join('')}</select>` : ''}</div>
+          ${cats.length > 1 ? `<div class="tabs biz-cats" role="tablist" aria-label="${esc(U('bizCategory'))}"><button class="tab" type="button" role="tab" data-bcat="" aria-selected="true">${esc(U('all'))}<span class="n">${list.length}</span></button>${cats.map((c) => `<button class="tab" type="button" role="tab" data-bcat="${esc(c.id)}" aria-selected="false">${esc(T(c.title))}<span class="n">${list.filter((b) => b.category === c.id).length}</span></button>`).join('')}</div>` : ''}
+          <p class="dir-count" id="bizCount" aria-live="polite"></p><div class="biz-grid" id="bizList"></div>
+          <p class="dir-more"><button class="btn btn-line" type="button" id="bizMore" hidden>${esc(U('dirShowMore'))}</button></p>`
+        : `<div class="empty dir-empty"><span class="ico">${ic('expo')}</span><p>${esc(T(pg.empty))}</p></div>`}
+        ${T(pg.note) && list.length ? `<p class="lib-note">${esc(T(pg.note))}</p>` : ''}</div></section>${bizCta(pg)}`,
+        after() { if (list.length) bindBizList(list); } };
+    },
+
     contact() {
       const pg = C.pages.contact, s = C.site;
       return { title: T(pg.title), html: pageHead(T(pg.title), T(pg.intro), [{ label: T(pg.title) }]) + `
@@ -539,6 +567,112 @@
       ${more.length ? `<section class="section tint"><div class="wrap"><h2 style="margin-bottom:26px">${esc(U('recent'))}</h2><div class="news-grid">${more.map((m) => newsCard(m)).join('')}</div></div></section>` : ''}`,
       after() { $$('[data-ph]').forEach((b) => b.addEventListener('click', () => lightbox.open(photos, +b.dataset.ph, T(n.title)))); } };
   }
+  /* member businesses (profiles added by BIA in the admin) */
+  const bizAll = () => BIA.bizList(C, PREVIEW); // the admin's preview also shows profiles that are switched off
+  const bizCat = (id) => ((C.pages.businesses || {}).categories || []).find((c) => c.id === id) || null;
+  const bizLogo = (b, cls = '') => `<span class="biz-logo ${cls}">${asset(b.logo) ? `<img src="${esc(asset(b.logo))}" alt="" loading="lazy" decoding="async">` : `<b>${esc(initials(T(b.name) || '?') || '•')}</b>`}</span>`;
+  const phones = (p) => String(p || '').split(/[,;/]/).map((x) => x.trim()).filter((x) => x.replace(/\D/g, '').length >= 6);
+  const telHref = (p) => 'tel:' + String(p).replace(/[^\d+]/g, '');
+  const webHref = (u) => (/^https?:\/\//i.test(u) ? u : 'https://' + u);
+  const webLabel = (u) => String(u).replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/$/, '');
+  function bizCard(b) {
+    const cat = bizCat(b.category), cover = asset(b.cover);
+    return `<a class="card lift biz-card${cover ? ' has-cover' : ''}" href="#/businesses/${esc(b._id)}">${cover ? `<span class="biz-cover"><img src="${esc(cover)}" alt="" loading="lazy" decoding="async"></span>` : ''}
+      <span class="biz-top">${bizLogo(b)}<span class="biz-flags">${b.show === false ? `<span class="biz-hidden">${esc(U('bizHidden'))}</span>` : ''}${b.featured ? `<span class="biz-feat">${esc(U('bizFeatured'))}</span>` : ''}</span></span>
+      ${cat ? `<span class="biz-cat">${esc(T(cat.title))}</span>` : ''}<h3>${esc(T(b.name))}</h3>${T(b.tagline) ? `<p>${esc(T(b.tagline))}</p>` : ''}
+      <span class="biz-meta">${T(b.city) ? `<span>${ic('pin')}${esc(T(b.city))}</span>` : ''}${b.since ? `<span>${esc(U('bizSince'))} ${esc(b.since)}</span>` : ''}</span></a>`;
+  }
+  function bizCta(pg) {
+    if (!T(pg.ctaTitle)) return '';
+    const to = C.site.formEmail || C.site.email;
+    const mail = `mailto:${to}?subject=${encodeURIComponent(T(pg.ctaTitle))}&body=${encodeURIComponent(T(pg.ctaEmail))}`;
+    return `<section class="section tint"><div class="wrap"><div class="band on-dark biz-band"><div><h2>${esc(T(pg.ctaTitle))}</h2><p>${esc(T(pg.ctaText))}</p></div><div><a class="btn btn-accent" href="${esc(mail)}">${ic('mail')}${esc(T(pg.ctaButton))}</a></div></div></div></section>`;
+  }
+  function bindBizList(list) {
+    const q = $('#bizQ'), city = $('#bizCity'), out = $('#bizList'), more = $('#bizMore');
+    let cat = '', limit = 24, matched = list;
+    const hay = list.map((b) => { const c = bizCat(b.category); return JSON.stringify([b.name, b.tagline, b.products, b.highlights, b.city, c && c.title, b.about]).toLowerCase(); });
+    // featured first, then A to Z
+    const order = list.map((b, i) => i).sort((a, b) => (list[b].featured ? 1 : 0) - (list[a].featured ? 1 : 0) || T(list[a].name).localeCompare(T(list[b].name)));
+    const draw = () => {
+      const shown = matched.slice(0, limit);
+      out.innerHTML = shown.length ? shown.map(bizCard).join('') : `<div class="empty" style="grid-column:1/-1">${esc(U('noResults'))}</div>`;
+      $('#bizCount').textContent = fillN(U(matched.length === list.length ? 'bizCountAll' : 'bizCountMatch'), { n: matched.length, total: list.length });
+      more.hidden = shown.length >= matched.length;
+    };
+    const run = () => {
+      const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean), cv = city ? city.value : '';
+      matched = order.filter((i) => (!cat || list[i].category === cat) && (!cv || T(list[i].city) === cv) && words.every((w) => hay[i].includes(w))).map((i) => list[i]);
+      limit = 24; draw();
+    };
+    let tmr; q.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(run, 120); });
+    if (city) city.addEventListener('change', run);
+    $$('[data-bcat]').forEach((b) => b.addEventListener('click', () => { cat = b.dataset.bcat; $$('[data-bcat]').forEach((x) => x.setAttribute('aria-selected', String(x === b))); run(); }));
+    more.addEventListener('click', () => { limit += 24; draw(); });
+    run();
+  }
+  function bizProfile(id) {
+    const list = bizAll(), b = list.find((x) => x._id === id);
+    if (!b) return notFound();
+    const pg = C.pages.businesses, cat = bizCat(b.category), c = b.contact || {}, name = T(b.name);
+    const photos = (b.photos || []).filter(Boolean), products = (b.products || []).filter((x) => T(x)), highlights = (b.highlights || []).filter((x) => T(x));
+    const brochures = (b.brochures || []).filter((d) => d.url), ph = phones(c.phone), social = (b.social || []).filter((x) => x.url);
+    const wa = c.whatsapp ? `https://wa.me/${String(c.whatsapp).replace(/\D/g, '')}?text=${encodeURIComponent(U('bizWaHello'))}` : '';
+    const more = list.filter((x) => x._id !== b._id && x.category === b.category).concat(list.filter((x) => x._id !== b._id && x.category !== b.category)).slice(0, 3);
+    const actions = [ph[0] && `<a class="btn btn-accent" href="${esc(telHref(ph[0]))}">${ic('phone')}${esc(U('bizCall'))}</a>`,
+      wa && `<a class="btn btn-ghost" href="${esc(wa)}" target="_blank" rel="noopener">${ic('WhatsApp')}WhatsApp</a>`,
+      c.email && `<a class="btn btn-ghost" href="mailto:${esc(c.email)}">${ic('mail')}${esc(U('bizEmail'))}</a>`,
+      c.website && `<a class="btn btn-ghost" href="${esc(webHref(c.website))}" target="_blank" rel="noopener">${ic('globe')}${esc(U('bizWebsite'))}</a>`,
+      `<button class="btn btn-ghost" type="button" id="bizShare">${ic('share')}<span>${esc(U('bizShare'))}</span></button>`].filter(Boolean).join('');
+    const row = (icon, label, val) => `<div><dt>${ic(icon)}<span class="sr">${esc(label)}</span></dt><dd>${val}</dd></div>`;
+    const contactRows = [
+      ...ph.map((p) => row('phone', U('bizCall'), `<a href="${esc(telHref(p))}">${esc(p)}</a>`)),
+      c.email && row('mail', U('bizEmail'), `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`),
+      c.website && row('globe', U('bizWebsite'), `<a href="${esc(webHref(c.website))}" target="_blank" rel="noopener">${esc(webLabel(c.website))}</a>`),
+      T(c.address) && row('pin', U('visitUs'), `${esc(T(c.address))}${c.mapLink ? `<br><a class="link-arrow" href="${esc(c.mapLink)}" target="_blank" rel="noopener">${esc(U('directions'))} ${ic('ext')}</a>` : ''}`),
+    ].filter(Boolean).join('');
+    return { title: name, html: `<section class="phead on-dark biz-head">${lineArt('lineart')}<div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">${esc(U('home'))}</a><span aria-hidden="true">/</span><a href="#/businesses">${esc(T(pg.title))}</a><span aria-hidden="true">/</span><span>${esc(name)}</span></nav>
+        <div class="biz-id">${bizLogo(b, 'lg')}<div>${b.show === false ? `<span class="biz-hidden">${esc(U('bizHidden'))}</span>` : ''}<h1>${esc(name)}</h1>${T(b.tagline) ? `<p>${esc(T(b.tagline))}</p>` : ''}
+          <p class="biz-chips">${cat ? `<span>${esc(T(cat.title))}</span>` : ''}${T(b.city) ? `<span>${ic('pin')}${esc(T(b.city))}</span>` : ''}${b.since ? `<span>${esc(U('bizSince'))} ${esc(b.since)}</span>` : ''}</p></div></div>
+        <div class="biz-actions">${actions}</div></div><div class="kband"></div></section>
+      <section class="section"><div class="wrap biz-layout"><div class="biz-main">
+        ${b.cover ? img(b.cover, name, 'biz-hero', true) : ''}
+        ${T(b.about) ? `<h2>${esc(U('bizAbout'))}</h2><div class="prose">${md(T(b.about))}</div>` : ''}
+        ${products.length ? `<h2>${esc(U('bizProducts'))}</h2><ul class="biz-products">${products.map((x) => `<li>${esc(T(x))}</li>`).join('')}</ul>` : ''}
+        ${highlights.length ? `<h2>${esc(U('bizHighlights'))}</h2><ul class="biz-high">${highlights.map((x) => `<li>${tick}<span>${esc(T(x))}</span></li>`).join('')}</ul>` : ''}
+        ${photos.length ? `<h2>${esc(U('bizPhotos'))}</h2><div class="thumbs">${photos.map((p, i) => `<button type="button" data-bph="${i}" aria-label="${esc(U('photos'))} ${i + 1}">${img(p, '')}</button>`).join('')}</div>` : ''}
+        ${brochures.length ? `<h2>${esc(U('bizBrochures'))}</h2><div class="doc-actions">${brochures.map((d) => `<a class="btn btn-quiet" href="${esc(href(d.url))}" target="_blank" rel="noopener">${ic('doc')}${esc(T(d.label) || U('openDoc'))}</a>`).join('')}</div>` : ''}
+        ${b.updated || T(pg.note) ? `<p class="lib-note">${b.updated ? `${esc(U('bizChecked'))} ${esc(fmtDate(b.updated))}. ` : ''}${esc(T(pg.note))}</p>` : ''}
+      </div><aside class="biz-side">
+        <div class="card biz-contact"><h2>${esc(U('bizContact'))}</h2>${T(c.person) ? `<p class="biz-person"><b>${esc(T(c.person))}</b>${T(c.role) ? `<span>${esc(T(c.role))}</span>` : ''}</p>` : ''}
+          ${contactRows ? `<dl>${contactRows}</dl>` : ''}${social.length ? `<div class="social biz-social">${social.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.name)}">${ic(x.name)}</a>`).join('')}</div>` : ''}</div>
+        ${c.email ? `<div class="card biz-enquiry"><h3>${esc(U('bizEnquiry'))}</h3><p class="muted">${esc(U('bizEnquiryText'))}</p>
+          <form id="bizForm" novalidate>${fld('bq_name', U('f_person'), 'text', true, 'autocomplete="name"')}${fld('bq_phone', U('f_phone'), 'tel', false, 'autocomplete="tel"')}${fld('bq_email', U('f_email'), 'email', false, 'autocomplete="email"')}${fld('bq_msg', U('f_message'), 'textarea', true)}
+          <div class="form-msg" hidden></div><button class="btn btn-accent" type="submit">${esc(U('bizEnquirySend'))}${arrow}</button></form></div>` : ''}
+      </aside></div></section>
+      ${more.length ? `<section class="section tint"><div class="wrap"><div class="sec-head"><h2>${esc(U('bizMore'))}</h2><a class="btn btn-line sm" href="#/businesses">${esc(U('viewAll'))}</a></div><div class="biz-grid">${more.map(bizCard).join('')}</div></div></section>` : ''}`,
+      after() {
+        $$('[data-bph]').forEach((x) => x.addEventListener('click', () => lightbox.open(photos, +x.dataset.bph, name)));
+        const sh = $('#bizShare');
+        if (sh) sh.addEventListener('click', async () => {
+          const url = location.href;
+          try { if (navigator.share) { await navigator.share({ title: name, url }); return; } await navigator.clipboard.writeText(url); sh.querySelector('span').textContent = U('bizCopied'); setTimeout(() => { sh.querySelector('span').textContent = U('bizShare'); }, 2200); } catch {}
+        });
+        const f = $('#bizForm');
+        if (f) f.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const msg = f.querySelector('.form-msg'); let ok = true;
+          $$('[required]', f).forEach((i) => { const bad = !i.value.trim(); i.closest('.field').classList.toggle('bad', bad); if (bad) ok = false; });
+          const em = $('#bq_email'); if (em.value && !/^\S+@\S+\.\S+$/.test(em.value)) { em.closest('.field').classList.add('bad'); ok = false; }
+          if (!ok) { msg.hidden = false; msg.className = 'form-msg err'; msg.textContent = U('f_invalid'); return; }
+          const body = `${$('#bq_msg').value}\n\n${$('#bq_name').value}${$('#bq_phone').value ? '\n' + $('#bq_phone').value : ''}${em.value ? '\n' + em.value : ''}\n\n${U('bizVia')}`;
+          location.href = `mailto:${c.email}?subject=${encodeURIComponent(U('bizEnquiry') + ' – ' + name)}&body=${encodeURIComponent(body)}`;
+          msg.hidden = false; msg.className = 'form-msg ok'; msg.textContent = U('bizSent');
+        });
+      } };
+  }
+
   /* member directory: the list is a separate file, fetched only on this page */
   let dirCache = { url: '', data: null };
   const isPhoneCol = (c) => /phone|mobile|tel\b|fax|whats|contact|cell|फ़ोन|फोन|मोबाइल/i.test(`${c.src || ''} ${c.label.en || ''}`);
@@ -574,13 +708,15 @@
     const step = () => (view === 'table' ? 100 : 24);
     const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const mark = (html) => (words.length ? html.replace(new RegExp(words.map((w) => reEsc(esc(w))).join('|'), 'gi'), (m) => `<mark>${m}</mark>`) : html);
-    const card = (r) => `<article class="card dir-card"><h3>${mark(esc(r[titleCol.i] || '—'))}</h3><dl>${cols.filter((c) => c !== titleCol && r[c.i]).map((c) => `<div><dt>${esc(T(c.label))}</dt><dd>${dirValue(r[c.i], c)}</dd></div>`).join('')}</dl></article>`;
+    const prof = new Map(bizAll().map((b) => [BIA.bizKey(T(b.name)), b._id]).filter(([k]) => k));
+    const profOf = (r) => prof.get(BIA.bizKey(r[titleCol.i]));
+    const card = (r) => { const p = profOf(r); return `<article class="card dir-card"><h3>${mark(esc(r[titleCol.i] || '—'))}</h3><dl>${cols.filter((c) => c !== titleCol && r[c.i]).map((c) => `<div><dt>${esc(T(c.label))}</dt><dd>${dirValue(r[c.i], c)}</dd></div>`).join('')}</dl>${p ? `<a class="link-arrow dir-biz" href="#/businesses/${esc(p)}">${esc(U('bizProfile'))} ${arrow}</a>` : ''}</article>`; };
     const draw = (reset) => {
       if (reset) limit = step();
       const shown = matched.slice(0, limit);
       $$('[data-dirv]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dirv === view)));
       if (!matched.length) list.innerHTML = `<div class="empty">${esc(U('noResults'))}</div>`;
-      else if (view === 'table') list.innerHTML = `<div class="tbl-wrap dir-table"><table><thead><tr>${cols.map((c) => `<th>${esc(T(c.label))}</th>`).join('')}</tr></thead><tbody>${shown.map((r) => `<tr>${cols.map((c) => `<td${c === titleCol ? ' class="dir-name"' : ''}>${c === titleCol ? mark(esc(r[c.i] || '')) : dirValue(r[c.i], c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      else if (view === 'table') list.innerHTML = `<div class="tbl-wrap dir-table"><table><thead><tr>${cols.map((c) => `<th>${esc(T(c.label))}</th>`).join('')}</tr></thead><tbody>${shown.map((r) => `<tr>${cols.map((c) => `<td${c === titleCol ? ' class="dir-name"' : ''}>${c === titleCol ? (profOf(r) ? `<a href="#/businesses/${esc(profOf(r))}">${mark(esc(r[c.i] || ''))}</a>` : mark(esc(r[c.i] || ''))) : dirValue(r[c.i], c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
       else list.innerHTML = `<div class="dir-grid">${shown.map(card).join('')}</div>`;
       count.textContent = matched.length === rows.length ? fillN(U('dirShowing'), { n: shown.length, total: rows.length }) : fillN(U('dirMatch'), { n: matched.length, total: rows.length });
       more.hidden = shown.length >= matched.length;
