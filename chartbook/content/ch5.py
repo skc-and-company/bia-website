@@ -384,6 +384,37 @@ def get_charts():
                 ],
             },
         ),
+        ChartPage(
+            kind="split",
+            title="Borrowings — Schedule III Classification",
+            data={
+                "columns": [
+                    {
+                        "heading": "Long-term",
+                        "items": [
+                            "Bonds / debentures",
+                            "Term loans — banks / others",
+                            "Deferred payment liabilities",
+                            "Deposits",
+                            "Loans from related parties",
+                            "Finance lease maturities",
+                            "Other loans (specify nature)",
+                        ],
+                    },
+                    {
+                        "heading": "Short-term",
+                        "items": [
+                            "Loans repayable on demand — banks / others",
+                            "Loans from related parties",
+                            "Deposits",
+                            "Other loans (specify)",
+                            "Show secured vs unsecured",
+                            "Nature of security noted",
+                        ],
+                    },
+                ]
+            },
+        ),
         # ════════════ TRADE RECEIVABLES ═══════════════════════════
         ChartPage(
             kind="cascade",
@@ -534,9 +565,38 @@ def get_charts():
                     "(a) Probable that **future economic benefits** will flow to the enterprise",
                     "(b) Cost of the item can be **measured reliably**",
                     "Measure at **cost**: purchase price (duties, non-refundable taxes, less discounts) + directly attributable costs + initial decommissioning / restoration estimate",
-                    "Directly attributable: employee benefits (AS 15), site preparation, delivery, installation, testing, professional fees",
-                    "**Not** cost of PPE: inauguration; advertising new product; conducting business in new location; admin & general overheads",
+                    "Includes costs initially to acquire/construct **and** subsequently to add / replace part / service",
+                    "Analyse capital vs revenue — regular repairs charged to P&L",
                 ],
+            },
+        ),
+        ChartPage(
+            kind="split",
+            title="PPE Cost — Include vs Charge to P&L",
+            data={
+                "columns": [
+                    {
+                        "heading": "Directly attributable (include)",
+                        "items": [
+                            "Employee benefits (AS 15) from construction / acquisition",
+                            "Site preparation",
+                            "Initial delivery & handling",
+                            "Installation & assembly",
+                            "Testing (net of sample proceeds)",
+                            "Professional fees",
+                        ],
+                    },
+                    {
+                        "heading": "Not cost of PPE",
+                        "items": [
+                            "Inauguration / opening new facility",
+                            "Advertising new product / service",
+                            "New location or new customer class (training)",
+                            "Administration & general overheads",
+                            "Regular repairs (revenue nature)",
+                        ],
+                    },
+                ]
             },
         ),
         ChartPage(
@@ -569,16 +629,29 @@ def get_charts():
         ),
         # ════════════ INTANGIBLES ═════════════════════════════════
         ChartPage(
-            kind="cascade",
-            title="Intangible Assets — AS 26",
+            kind="hub",
+            title="Intangible Assets — Meaning (AS 26)",
             data={
-                "main": "**AS 26** — Intangible Assets (software, patents, copyrights, licences, franchises, etc.)",
+                "common": "Identifiable non-monetary asset **without physical substance**, held for use in production/supply, rental or administration",
+                "spokes": [
+                    "Must meet **identifiability**, **control**, and expectation of **future economic benefits**",
+                    "Examples — software, patents, copyrights, licences, franchises, brands; goodwill on acquisition",
+                    "Internally generated **goodwill** shall **not** be recognised",
+                    "Software integral to hardware → PPE; standalone software → intangible",
+                ],
+            },
+        ),
+        ChartPage(
+            kind="cascade",
+            title="Intangible Assets — Audit Focus",
+            data={
+                "main": "**AS 26** — audit procedures",
                 "subs": [
-                    "Internally generated **goodwill should not be recognised** as an asset",
-                    "**Existence** — Examine supporting legal documents (patent certificates, licence agreements, software licences)",
-                    "**Completeness / Valuation** — Movement schedule; amortisation per AS 26; impairment AS 28",
-                    "**Rights** — Ownership / licence rights over the intangibles",
-                    "**Disclosure** — Schedule III (Goodwill, Brands, Computer software, Mining rights, Copyrights, Patents, etc.); revaluation disclosures where applicable",
+                    "**Existence** — legal documents (patents, licences); evidence of **active use** (software via related sales; designs via production data)",
+                    "Not in active use → deletion after approval; stop amortisation",
+                    "**Completeness / Valuation** — movement schedule; research vs development capitalisation; amortisation; impairment (**AS 28**)",
+                    "**Rights** — ownership / licence rights",
+                    "**Disclosure** — Schedule III classes; intangibles under development **ageing**",
                 ],
             },
         ),
@@ -612,32 +685,64 @@ def get_charts():
         ),
         # ════════════ PROVISIONS ══════════════════════════════════
         ChartPage(
-            kind="hub",
-            title="Provisions & Contingent Liabilities — AS 29",
+            kind="bilateral",
+            title="Provision vs Contingent Liability (AS 29)",
             data={
-                "main": "**AS 29** — Provisions, Contingent Liabilities and Contingent Assets",
-                "common": "Provision = present obligation from past event; reliable estimate; outflow probable. Contingent liability = possible obligation confirmed by uncertain future events, OR present obligation not recognised because outflow not probable / amount not reliably measurable",
-                "spokes": [
-                    "**Existence / Completeness** — Legal confirmations; board minutes; contracts; subsequent events",
-                    "**Valuation** — Expert valuation reports; reasonableness of estimates (SA 500)",
-                    "Obtain WR from management on completeness of provisions & contingents",
-                    "Schedule III + AS 29 disclosure requirements",
+                "main": "**AS 29** concepts",
+                "left_title": "Provision",
+                "left": [
+                    "Present obligation (legal / constructive) from past event",
+                    "Probable outflow of resources embodying economic benefits",
+                    "Reliable estimate of amount can be made",
+                    "Examples — litigation, warranties",
+                ],
+                "right_title": "Contingent liability",
+                "right": [
+                    "Possible obligation confirmed by uncertain future events not wholly within control; **OR**",
+                    "Present obligation not recognised — outflow not probable **or** amount not reliably measurable",
+                    "Disclose unless possibility of outflow is remote",
+                ],
+            },
+        ),
+        ChartPage(
+            kind="cascade",
+            title="Provisions — Audit Procedures",
+            data={
+                "main": "Existence, completeness & valuation",
+                "subs": [
+                    "List of provisions → compare with ledger; inspect underlying agreements (warranties, claims)",
+                    "Management workings / basis — test completeness & accuracy",
+                    "Expert / actuarial reports for complex warranties / employee benefits",
+                    "Legal confirmations; board minutes; subsequent events",
+                    "WR on completeness of provisions & contingents; Schedule III LT vs ST classification",
                 ],
             },
         ),
         # ════════════ P&L — SALES ═════════════════════════════════
         ChartPage(
             kind="cascade",
-            title="Sale of Products & Services",
+            title="Revenue — Understanding & Controls",
             data={
-                "main": "As per **SA 315**, risk of material misstatement in revenue recognition is often presumed; substantive procedures are a must",
+                "main": "Per **SA 315**, RoMM in revenue items is generally **high**",
                 "subs": [
-                    "**Occurrence** — Match sales invoices to despatch notes / customer orders; confirmations from customers; cut-off at year-end",
-                    "**Completeness** — Sequence checks; despatch records ↔ sales records; analytical procedures",
-                    "**Accuracy** — Price × quantity; discounts/returns properly adjusted; FX sales per AS 11",
-                    "**Disclosure** — Schedule III Part II: sale of products, services, other operating revenues; grants (Sec 8); less excise duty where applicable",
+                    "Understand revenue centres — products/services, demand, major customers, credit vs cash, new/discontinued lines",
+                    "TOC — segregation, credit limits, order authorisation, invoicing, despatch, collection, transfer of risks & rewards",
+                    "Strong effective controls → reduce extent of substantive testing; deficiencies → **SA 265**",
+                    "Common controls — pre-numbered invoices, authority for orders, PO authorisation over limit, write-off authorisation",
                 ],
-                "note": "Deficiencies in internal control over revenue → communicate per **SA 265**",
+            },
+        ),
+        ChartPage(
+            kind="cascade",
+            title="Sale of Products & Services — Substantive",
+            data={
+                "main": "Substantive procedures (incl. analytical) are a must",
+                "subs": [
+                    "**Occurrence** — Match invoices to despatch / customer orders; confirmations; year-end cut-off",
+                    "**Completeness** — Sequence checks; despatch ↔ sales; build sales expectation vs client records",
+                    "**Accuracy** — Price × quantity; discounts/returns; FX sales per **AS 11**",
+                    "**Disclosure** — Schedule III Part II: sale of products, services, other operating revenues; grants (Sec 8); less excise duty",
+                ],
             },
         ),
         ChartPage(
@@ -655,15 +760,28 @@ def get_charts():
         ),
         ChartPage(
             kind="cascade",
-            title="Purchases",
+            title="Purchases — Controls & Understanding",
             data={
-                "main": "Substantive procedures (and substantive analytical procedures) are must",
+                "main": "Purchases & disbursement cycle — indent to vendor payment",
                 "subs": [
-                    "**Occurrence** — Match purchase invoices to GRNs / POs; vendor existence procedures",
-                    "**Completeness** — Unmatched GRNs; subsequent invoices; cut-off testing",
-                    "**Accuracy** — Price, quantity, taxes; FX purchases per AS 11",
-                    "Obtain WR from management on completeness & recording of purchases",
-                    "**Disclosure** — Schedule III Part II purchase / cost of materials disclosures",
+                    "Understand sources (domestic/overseas), major vendors, credit terms, quality checks",
+                    "Control points — competitive quotes, purchase committee, PO authorisation, GRN, inspection, **2-way / 3-way match**, invoice approval",
+                    "Effective controls → reduce substantive extent",
+                    "Sample — POs, GRNs, invoices, inward gate register, vendor statements",
+                ],
+            },
+        ),
+        ChartPage(
+            kind="cascade",
+            title="Purchases — Substantive Assertions",
+            data={
+                "main": "Ensure purchases not understated / overstated",
+                "subs": [
+                    "**Occurrence** — No fictitious vendors; gate inward entry; GRN; match to PO / invoice",
+                    "**Completeness** — Unmatched GRNs accrued; subsequent invoices; cut-off",
+                    "**Accuracy** — Rates per PO; quantity per GRN; taxes & discounts; FX per **AS 11**",
+                    "Analytical — purchase expectation linked to sales / production; WR on completeness",
+                    "**Disclosure** — Schedule III Part II purchase / cost of materials",
                 ],
             },
         ),
@@ -707,6 +825,47 @@ def get_charts():
                     "Related party expenses — AS 18 / Ind AS 24 disclosure",
                     "Presentation per Schedule III Part II additional information requirements",
                 ],
+            },
+        ),
+        # ════════════ KEY DISCLOSURES ════════════════════════════
+        ChartPage(
+            kind="cascade",
+            title="Key Disclosures — Schedule III & AS",
+            data={
+                "main": "Presentation & disclosure assertions — complete and accurate",
+                "subs": [
+                    "Significant accounting policies; consistency with applicable **FRF**",
+                    "Related party disclosures (**AS 18** / Ind AS 24); contingent liabilities & commitments",
+                    "Additional Regulatory Information — title deeds, benami, ratios (>25% change), undisclosed income, CSR, wilful defaulter etc.",
+                    "Utilisation of borrowings & share premium; intermediary / ultimate beneficiary notes",
+                    "MSME dues; ageing of receivables, payables, CWIP, intangibles under development",
+                ],
+            },
+        ),
+        ChartPage(
+            kind="split",
+            title="Analytical Ratios often Reviewed",
+            data={
+                "columns": [
+                    {
+                        "heading": "Activity",
+                        "items": [
+                            "Inventory turnover",
+                            "Trade receivables turnover",
+                            "Trade payables turnover",
+                            "Net capital turnover",
+                        ],
+                    },
+                    {
+                        "heading": "Liquidity / Solvency / Profit",
+                        "items": [
+                            "Current ratio",
+                            "Debt-equity ratio",
+                            "Debt service coverage",
+                            "Net profit ratio / ROCE / ROE",
+                        ],
+                    },
+                ]
             },
         ),
         # ════════════ SUMMARY ═════════════════════════════════════
