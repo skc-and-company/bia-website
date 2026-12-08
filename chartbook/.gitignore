@@ -1,0 +1,5 @@
+content/__pycache__/
+content/snippets/
+content/*_raw.txt
+content/_sec_*/
+**/__pycache__/
