@@ -90,14 +90,25 @@ def get_charts():
             },
         ),
         ChartPage(
-            kind="cascade",
-            title="Three Time Windows (SA 560)",
+            kind="table",
+            title="SA 560 — Three Time Windows & Auditor's Duty",
             data={
-                "main": "Auditor's responsibilities across three periods",
-                "subs": [
-                    "Events between **date of FS** and **date of auditor's report**",
-                    "Facts known after report date but **before FS are issued**",
-                    "Facts known **after the FS have been issued**",
+                "headers": ["Time window", "Auditor's duty"],
+                "col_weights": [1.4, 2.8],
+                "font_size": 8.2,
+                "rows": [
+                    [
+                        "Events up to the **date of the auditor's report** (from date of FS)",
+                        "Perform procedures to obtain **SAAE** that subsequent events requiring adjustment / disclosure are appropriately reflected in FS",
+                    ],
+                    [
+                        "Facts known **after the report date** but **before FS are issued**",
+                        "No obligation to perform further procedures; but if fact becomes known that may have caused amendment of report → discuss with management / **TCWG**; determine whether FS need amendment; respond to how management addresses it",
+                    ],
+                    [
+                        "Facts known **after the FS have been issued**",
+                        "No obligation to perform procedures after FS issued; but if fact becomes known that may have caused amendment of report → discuss with management / **TCWG**; determine whether FS need amendment; take further action as appropriate (incl. when management does / does not amend)",
+                    ],
                 ],
             },
         ),
@@ -139,6 +150,19 @@ def get_charts():
                     "But if a fact becomes known that may have caused amendment of the report → **Discuss** with management / TCWG; determine whether FS need amendment; inquire how management intends to address",
                     "If management **amends** FS → carry out necessary procedures on amendment; extend subsequent-event procedures to date of **new** report; provide new report (not dated earlier than approval of amended FS)",
                     "Where amendment may be restricted → additional date on report, or EOM / Other Matter stating procedures restricted to that amendment",
+                ]
+            },
+        ),
+        ChartPage(
+            kind="chain",
+            title="Facts Known After the FS Have Been Issued",
+            data={
+                "boxes": [
+                    "Auditor has **no obligation** to perform any audit procedures regarding FS after the FS have been issued",
+                    "If a fact becomes known that, had it been known at report date, may have caused amendment of the report → **Discuss** with management and, where appropriate, **TCWG**",
+                    "Determine whether FS need amendment; inquire how management intends to address the matter in the FS",
+                    "If management **amends** FS → carry out necessary procedures; review management's actions to inform anyone in receipt of previously issued FS; provide new / amended report as appropriate",
+                    "If management does **not** amend FS when auditor believes they should → notify management / **TCWG** that auditor will seek to prevent future reliance on the auditor's report; take further appropriate action",
                 ]
             },
         ),

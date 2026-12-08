@@ -399,6 +399,101 @@ def render_split(c: canvas.Canvas, y: float, data: dict) -> float:
     return (min(bottoms) if bottoms else y) - 4
 
 
+def render_table(c: canvas.Canvas, y: float, data: dict) -> float:
+    """Typed grid table (headers + rows) — replaces screenshot/pasted tables."""
+    from .textutil import draw_rich_line
+
+    headers = data.get("headers", [])
+    rows = data.get("rows", [])
+    col_weights = data.get("col_weights")  # optional relative widths
+    font_size = float(data.get("font_size", 8.5))
+    L = pg.content_left()
+    R = pg.content_right()
+    total_w = R - L
+    n = max(1, len(headers) or (len(rows[0]) if rows else 1))
+    if col_weights and len(col_weights) == n:
+        s = float(sum(col_weights))
+        widths = [total_w * (w / s) for w in col_weights]
+    else:
+        widths = [total_w / n] * n
+
+    def row_height(cells, header=False):
+        fs = font_size + (0.5 if header else 0)
+        max_lines = 1
+        for i, cell in enumerate(cells):
+            lines = wrap_rich(c, str(cell), widths[i] - 8, fs)
+            max_lines = max(max_lines, len(lines))
+        return max(18, max_lines * (fs + 3) + 8)
+
+    def draw_row(cells, y_top, header=False):
+        h = row_height(cells, header=header)
+        x = L
+        fs = font_size + (0.5 if header else 0)
+        for i, cell in enumerate(cells):
+            w = widths[i]
+            fill = PEACH_RGB if header else ((245 / 255, 248 / 255, 252 / 255) if i % 2 == 0 else BOX_FILL)
+            c.setFillColorRGB(*_rgb(fill))
+            c.setStrokeColorRGB(*_rgb(BOX_BORDER))
+            c.setLineWidth(0.7)
+            c.rect(x, y_top - h, w, h, stroke=1, fill=1)
+            lines = wrap_rich(c, str(cell), w - 8, fs)
+            ty = y_top - 6 - fs
+            for line in lines:
+                draw_rich_line(c, x + 4, ty, line, fs)
+                ty -= fs + 3
+            x += w
+        return y_top - h
+
+    if headers:
+        y = draw_row(headers, y, header=True)
+    for row in rows:
+        # pad/truncate to n cols
+        cells = list(row) + [""] * max(0, n - len(row))
+        cells = cells[:n]
+        y = draw_row(cells, y, header=False)
+    return y - 8
+
+
+def render_report(c: canvas.Canvas, y: float, data: dict) -> float:
+    """Continuous audit-report sample — one full-width block, not split across columns."""
+    lines = data.get("lines", [])
+    note = data.get("note", "")
+    L = pg.content_left()
+    R = pg.content_right()
+    w = R - L
+    # measure content height
+    font_size = 8.8
+    leading = font_size + 3
+    pad = 10
+    content_lines = []
+    for raw in lines:
+        wrapped = wrap_rich(c, raw, w - 2 * pad, font_size)
+        content_lines.extend(wrapped)
+        content_lines.append(None)  # blank spacer between logical lines
+    if content_lines and content_lines[-1] is None:
+        content_lines.pop()
+    text_h = sum(leading if ln is not None else leading * 0.45 for ln in content_lines)
+    h = text_h + 2 * pad
+    y_bot = y - h
+    c.setFillColorRGB(*_rgb(YELLOW_BOX))
+    c.setStrokeColorRGB(*_rgb((180, 140, 40)))
+    c.setLineWidth(1.0)
+    c.roundRect(L, y_bot, w, h, 4, stroke=1, fill=1)
+    ty = y - pad - font_size
+    from .textutil import draw_rich_line
+
+    for ln in content_lines:
+        if ln is None:
+            ty -= leading * 0.45
+            continue
+        draw_rich_line(c, L + pad, ty, ln, font_size)
+        ty -= leading
+    y = y_bot - 8
+    if note:
+        y = draw_rich_paragraph(c, note, L, y, w, 8.5) - 4
+    return y
+
+
 def render_chart_body(c: canvas.Canvas, chart: ChartPage, y: float) -> float:
     if chart.title and chart.kind != "overview":
         y = draw_section_banner(c, chart.title, y)
@@ -420,4 +515,8 @@ def render_chart_body(c: canvas.Canvas, chart: ChartPage, y: float) -> float:
         return render_points(c, y, chart.data)
     if kind == "split":
         return render_split(c, y, chart.data)
+    if kind == "table":
+        return render_table(c, y, chart.data)
+    if kind == "report":
+        return render_report(c, y, chart.data)
     return y

@@ -17,7 +17,12 @@ def get_charts():
                     {
                         "num": "I",
                         "text": "Assertions — Meaning & Types",
-                        "subs": ["Income statement captions", "Balance sheet captions", "Building example"],
+                        "subs": [
+                            "Classes of transactions",
+                            "Account balances",
+                            "Presentation & disclosure",
+                            "Building example",
+                        ],
                     },
                     {
                         "num": "II",
@@ -79,24 +84,65 @@ def get_charts():
         ),
         ChartPage(
             kind="cascade",
-            title="Building Example — Management Assertions",
+            title="Assertions — Three Categories",
             data={
-                "main": "BS shows Building carrying amount ` 50 lakh — management asserts",
+                "main": "Auditor uses assertions to consider different types of potential misstatements",
                 "subs": [
-                    "**Existence** — building recognised exists as at period-end",
-                    "**Rights & obligations** — entity owns and controls the building",
-                    "**Valuation & allocation** — valued accurately per measurement principles",
-                    "**Completeness** — all buildings owned/controlled included in the ` 50 lakh",
+                    "**Classes of transactions** and events for the period under audit",
+                    "**Account balances** at the period end",
+                    "**Presentation and disclosure**",
                 ],
-                "note": "Auditor draws programme to obtain **SAAE** for each claim on balances, classes of transactions and related disclosures",
+            },
+        ),
+        ChartPage(
+            kind="table",
+            title="Assertions — Classes of Transactions",
+            data={
+                "headers": ["Assertion", "Meaning"],
+                "col_weights": [1.2, 3.2],
+                "rows": [
+                    ["**Occurrence**", "Transactions & events that have been recorded have occurred and pertain to the entity"],
+                    ["**Completeness**", "All transactions & events that should have been recorded have been recorded"],
+                    ["**Accuracy**", "Amounts and other data relating to recorded transactions & events have been recorded appropriately"],
+                    ["**Cut-off**", "Transactions & events have been recorded in the correct accounting period"],
+                    ["**Classification**", "Transactions & events have been recorded in the proper accounts"],
+                ],
+            },
+        ),
+        ChartPage(
+            kind="table",
+            title="Assertions — Account Balances",
+            data={
+                "headers": ["Assertion", "Meaning"],
+                "col_weights": [1.2, 3.2],
+                "rows": [
+                    ["**Existence**", "Assets, liabilities and equity interests exist"],
+                    ["**Rights & obligations**", "Entity holds or controls the rights to assets; liabilities are the obligations of the entity"],
+                    ["**Completeness**", "All assets, liabilities and equity interests that should have been recorded have been recorded"],
+                    ["**Valuation & allocation**", "Assets, liabilities and equity interests are included in FS at appropriate amounts and any resulting valuation / allocation adjustments are appropriately recorded"],
+                ],
+            },
+        ),
+        ChartPage(
+            kind="table",
+            title="Assertions — Presentation & Disclosure",
+            data={
+                "headers": ["Assertion", "Meaning"],
+                "col_weights": [1.4, 3.0],
+                "rows": [
+                    ["**Occurrence & rights/obligations**", "Disclosed events, transactions and other matters have occurred and pertain to the entity"],
+                    ["**Completeness**", "All disclosures that should have been included in the FS have been included"],
+                    ["**Classification & understandability**", "Financial information is appropriately presented and described; disclosures are clearly expressed"],
+                    ["**Accuracy & valuation**", "Financial and other information are disclosed fairly and at appropriate amounts"],
+                ],
             },
         ),
         ChartPage(
             kind="bilateral",
-            title="Assertions — Broad Classification",
+            title="Assertions — P&L vs BS Captions (ICAI SM)",
             data={
-                "main": "Assertions may be broadly classified into",
-                "left_title": "Income Statement captions",
+                "main": "Assertions may also be viewed by FS caption",
+                "left_title": "Income Statement",
                 "left": [
                     "**Occurrence**",
                     "**Completeness**",
@@ -104,7 +150,7 @@ def get_charts():
                     "**Accuracy or Measurement**",
                     "**Presentation & Disclosure**",
                 ],
-                "right_title": "Balance Sheet captions",
+                "right_title": "Balance Sheet",
                 "right": [
                     "**Existence**",
                     "**Completeness**",
@@ -178,32 +224,34 @@ def get_charts():
             },
         ),
         ChartPage(
-            kind="split",
-            title="Assertions at a Glance",
+            kind="cascade",
+            title="Building Example — How Assertions Apply",
             data={
-                "columns": [
-                    {
-                        "heading": "P&L captions",
-                        "items": [
-                            "Occurrence",
-                            "Completeness",
-                            "Cut Off",
-                            "Accuracy or Measurement",
-                            "Presentation and Disclosure",
-                        ],
-                    },
-                    {
-                        "heading": "BS captions",
-                        "items": [
-                            "Existence",
-                            "Completeness",
-                            "Cut Off",
-                            "Valuation and allocation",
-                            "Rights & Obligations",
-                            "Presentation and Disclosure",
-                        ],
-                    },
-                ]
+                "main": "Balance Sheet shows Building at carrying amount ₹ 50 lakh — management's assertions",
+                "subs": [
+                    "**Existence** — the building recognised in the FS exists as at the period end",
+                    "**Rights & obligations** — the entity owns / controls the building (title deeds, ownership)",
+                    "**Completeness** — all buildings owned / controlled are included in the ₹ 50 lakh; none omitted",
+                    "**Valuation & allocation** — building measured accurately per applicable measurement principles (cost less depreciation / impairment)",
+                    "**Cut-off** — additions / disposals of buildings recorded in the correct period",
+                    "**Presentation & disclosure** — classified under PPE; disclosures (gross block, depreciation, restrictions) complete & accurate per **FRF**",
+                ],
+                "note": "Auditor designs the audit programme to obtain **SAAE** for each assertion on the building balance and related disclosures",
+            },
+        ),
+        ChartPage(
+            kind="table",
+            title="Building Example — Assertion → Audit Focus",
+            data={
+                "headers": ["Assertion", "Illustrative audit focus on Building"],
+                "col_weights": [1.2, 3.2],
+                "rows": [
+                    ["**Existence**", "Physical verification / site visit; match fixed-asset register to FS"],
+                    ["**Rights & obligations**", "Inspect title deeds / ownership documents; check encumbrances"],
+                    ["**Completeness**", "Reconcile register ↔ GL; review additions from CAPEX / board minutes"],
+                    ["**Valuation & allocation**", "Recalculate depreciation; test cost components; impairment indicators"],
+                    ["**Presentation & disclosure**", "Schedule III / AS presentation; gross block, accumulated depreciation, useful life"],
+                ],
             },
         ),
         # ════════════ SHARE CAPITAL ═══════════════════════════════

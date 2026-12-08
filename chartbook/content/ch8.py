@@ -149,6 +149,28 @@ def get_charts():
             },
         ),
         ChartPage(
+            kind="report",
+            title="Sample — Unmodified Auditor's Report (Continuous Block)",
+            data={
+                "lines": [
+                    "**INDEPENDENT AUDITOR'S REPORT**",
+                    "To the Members of ABC Company Limited",
+                    "**Report on the Audit of the Financial Statements**",
+                    "**Opinion**",
+                    "We have audited the financial statements of ABC Company Limited (\"the Company\"), which comprise the Balance Sheet as at 31st March 20X1, and the Statement of Profit and Loss, and Statement of Cash Flows for the year then ended, and notes to the financial statements, including a summary of significant accounting policies.",
+                    "In our opinion and to the best of our information and according to the explanations given to us, the aforesaid financial statements give the information required by the Companies Act, 2013 in the manner so required and give a **true and fair** view in conformity with the accounting principles generally accepted in India, of the state of affairs of the Company as at 31st March 20X1, and its profit/loss, and its cash flows for the year ended on that date.",
+                    "**Basis for Opinion**",
+                    "We conducted our audit in accordance with the Standards on Auditing (SAs) specified under section 143(10) of the Companies Act, 2013. Our responsibilities under those Standards are further described in the Auditor's Responsibilities for the Audit of the Financial Statements section of our report. We are independent of the Company in accordance with the Code of Ethics issued by ICAI together with the ethical requirements that are relevant to our audit of the financial statements under the provisions of the Companies Act, 2013 and the Rules thereunder, and we have fulfilled our other ethical responsibilities in accordance with these requirements and the Code of Ethics. We believe that the audit evidence we have obtained is **sufficient and appropriate** to provide a basis for our opinion.",
+                    "**Responsibilities of Management and Those Charged with Governance for the Financial Statements**",
+                    "Management is responsible for the preparation and fair presentation of these FS in accordance with the applicable **FRF**, and for such **IC** as management determines is necessary to enable the preparation of FS that are free from **material misstatement**, whether due to fraud or error.",
+                    "**Auditor's Responsibilities for the Audit of the Financial Statements**",
+                    "Our objectives are to obtain **reasonable assurance** about whether the FS as a whole are free from material misstatement, whether due to fraud or error, and to issue an auditor's report that includes our opinion. Reasonable assurance is a high level of assurance, but is not absolute assurance.",
+                    "For Signature / Place / Date — as per **SA 700** requirements.",
+                ],
+                "note": "Kept as **one continuous block** for revision — illustrative structure only; adapt headings/sections as required by SAs / law.",
+            },
+        ),
+        ChartPage(
             kind="cascade",
             title="Unmodified Opinion (SA 700)",
             data={
@@ -239,32 +261,63 @@ def get_charts():
             },
         ),
         ChartPage(
-            kind="split",
-            title="Decision Matrix — Nature × Pervasiveness",
+            kind="table",
+            title="Decision Matrix — Situation → Opinion",
             data={
-                "columns": [
-                    {
-                        "heading": "Nature of matter",
-                        "items": [
-                            "FS materially misstated",
-                            "Inability to obtain SAAE",
-                        ],
-                    },
-                    {
-                        "heading": "Material but NOT pervasive",
-                        "items": [
-                            "Qualified opinion",
-                            "Qualified opinion",
-                        ],
-                    },
-                    {
-                        "heading": "Material AND pervasive",
-                        "items": [
-                            "Adverse opinion",
-                            "Disclaimer of opinion",
-                        ],
-                    },
-                ]
+                "headers": ["Situation", "Material but NOT pervasive", "Material AND pervasive"],
+                "col_weights": [1.6, 1.4, 1.4],
+                "font_size": 8.3,
+                "rows": [
+                    [
+                        "FS as a whole are **materially misstated** (SAAE obtained)",
+                        "**Qualified** opinion",
+                        "**Adverse** opinion",
+                    ],
+                    [
+                        "Unable to obtain **SAAE** (possible effects of undetected misstatements)",
+                        "**Qualified** opinion",
+                        "**Disclaimer** of opinion",
+                    ],
+                ],
+            },
+        ),
+        ChartPage(
+            kind="table",
+            title="Decision Matrix — Quick Situation Guide",
+            data={
+                "headers": ["Situation", "Auditor's decision / type of opinion"],
+                "col_weights": [2.2, 2.0],
+                "font_size": 8.2,
+                "rows": [
+                    [
+                        "No material misstatement; **SAAE** obtained",
+                        "**Unmodified** opinion",
+                    ],
+                    [
+                        "Material misstatement; effects **not pervasive**",
+                        "**Qualified** opinion",
+                    ],
+                    [
+                        "Material misstatement; effects **pervasive**",
+                        "**Adverse** opinion",
+                    ],
+                    [
+                        "Inability to obtain **SAAE**; possible effects material but **not pervasive**",
+                        "**Qualified** opinion",
+                    ],
+                    [
+                        "Inability to obtain **SAAE**; possible effects material and **pervasive**",
+                        "**Disclaimer** of opinion",
+                    ],
+                    [
+                        "Matter appropriately disclosed; fundamental to users' understanding; opinion not modified",
+                        "**EOM** paragraph (**SA 706**) — not a modified opinion",
+                    ],
+                    [
+                        "Matter other than those in FS, relevant to users' understanding of audit / report",
+                        "**Other Matter** paragraph (**SA 706**)",
+                    ],
+                ],
             },
         ),
         ChartPage(

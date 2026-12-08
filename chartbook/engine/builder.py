@@ -59,6 +59,8 @@ def build_chapter_pdf(
             "chain": 160,
             "points": 140,
             "split": 180,
+            "table": 220,
+            "report": 320,
         }.get(chart.kind, 160)
         if chart.title:
             need += 30
