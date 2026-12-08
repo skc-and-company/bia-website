@@ -694,7 +694,7 @@ def get_charts():
                 "main": "**IFC** = policies & procedures for reliability of FR; effectiveness & efficiency of operations; compliance with laws; safeguarding of assets; prevention & detection of frauds",
                 "subs": [
                     "**s.134(5)(e)** — Listed cos: Directors’ Responsibility Statement — IFC laid down, adequate & operating effectively",
-                    "**s.143(3)(i)** — Auditor’s report shall state whether company has adequate IFC system & operating effectiveness (exemption: OPC/small co. OR turnover < ₹50 cr **and** borrowings < ₹25 cr)",
+                    "**s.143(3)(i)** — Auditor’s report shall state whether company has adequate IFC system & operating effectiveness (exemption: OPC/small co. OR turnover < Rs.50 cr **and** borrowings < Rs.25 cr)",
                     "**s.177(4)(vii)** — Audit Committee: evaluation of IFC and risk management systems",
                     "**s.149(8) / Sch. IV** — Independent directors: satisfy themselves that financial controls & risk management systems are robust & defensible",
                 ],

@@ -152,7 +152,7 @@ def get_charts():
             data={
                 "main": "Further statutory duties of C&AG",
                 "subs": [
-                    "(iii) Audit of receipts & expenditure of body/authority **substantially financed** by grants/loans from Consolidated Fund (grant/loan ≥ ₹25 lakhs **and** ≥ 75% of total expenditure)",
+                    "(iii) Audit of receipts & expenditure of body/authority **substantially financed** by grants/loans from Consolidated Fund (grant/loan ≥ Rs.25 lakhs **and** ≥ 75% of total expenditure)",
                     "(iv) Audit of Grants or Loans for specific purpose — scrutinise procedures by which sanctioning authority satisfies fulfilment of conditions; right of access to books",
                     "(v) Audit of receipts payable into Consolidated Fund — rules & procedures for assessment, collection & proper allocation of revenue",
                     "(vi) Audit of accounts of stores and inventory",
@@ -500,9 +500,9 @@ def get_charts():
                 "main": "Limited Liability Partnership Act, 2008 — advantages of company + partnership",
                 "subs": [
                     "Minimum **2 partners**; at least **2 Designated Partners** with DPIN; rights & duties governed by LLP agreement",
-                    "**Small LLP** — contribution ≤ ₹25 lakh (or higher prescribed ≤ ₹5 crore) **and** turnover ≤ ₹40 lakh (or higher prescribed ≤ ₹50 crore)",
+                    "**Small LLP** — contribution ≤ Rs.25 lakh (or higher prescribed ≤ Rs.5 crore) **and** turnover ≤ Rs.40 lakh (or higher prescribed ≤ Rs.50 crore)",
                     "Obligation to maintain annual accounts reflecting **true and fair** view (receipts/payments; assets/liabilities; inventories/COGS etc.)",
-                    "Rule 24 LLP Rules 2009 — audit **not** required if turnover ≤ ₹40 lakh **or** contribution ≤ ₹25 lakh (unless partners opt in)",
+                    "Rule 24 LLP Rules 2009 — audit **not** required if turnover ≤ Rs.40 lakh **or** contribution ≤ Rs.25 lakh (unless partners opt in)",
                     "Returns — Annual Return **Form 11** (within 60 days of FY close); Statement of Account & Solvency **Form 8** (within 30 days from end of 6 months of FY)",
                     "Auditor appointed by **designated partners** (first FY; ≥30 days before FY end; casual vacancy / removal); partners may appoint if designated partners fail",
                 ],
@@ -659,7 +659,7 @@ def get_charts():
             data={
                 "main": "Auditor watches breaches of statutory restrictions",
                 "subs": [
-                    "**Share holdings (Sec 5)** — member (other than registered society) cannot hold > 20% of shares or value > ₹1,000 (State Acts may differ)",
+                    "**Share holdings (Sec 5)** — member (other than registered society) cannot hold > 20% of shares or value > Rs.1,000 (State Acts may differ)",
                     "**Loans (Sec 29)** — shall not make loan to any person other than a member (exception: to another registered society with special sanction of Registrar)",
                     "**Borrowings (Sec 30)** — accept loans/deposits from non-members only subject to bye-law restrictions",
                     "**Investment of funds (Sec 32)** — Central/State Co-op Bank; securities under Sec 20 Indian Trusts Act; shares/securities of other limited-liability society; other co-op bank approved by Registrar; other moneys permitted by Government",

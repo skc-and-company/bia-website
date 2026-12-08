@@ -227,11 +227,11 @@ def get_charts():
             kind="cascade",
             title="Building Example — How Assertions Apply",
             data={
-                "main": "Balance Sheet shows Building at carrying amount ₹ 50 lakh — management's assertions",
+                "main": "Balance Sheet shows Building at carrying amount Rs. 50 lakh — management's assertions",
                 "subs": [
                     "**Existence** — the building recognised in the FS exists as at the period end",
                     "**Rights & obligations** — the entity owns / controls the building (title deeds, ownership)",
-                    "**Completeness** — all buildings owned / controlled are included in the ₹ 50 lakh; none omitted",
+                    "**Completeness** — all buildings owned / controlled are included in the Rs. 50 lakh; none omitted",
                     "**Valuation & allocation** — building measured accurately per applicable measurement principles (cost less depreciation / impairment)",
                     "**Cut-off** — additions / disposals of buildings recorded in the correct period",
                     "**Presentation & disclosure** — classified under PPE; disclosures (gross block, depreciation, restrictions) complete & accurate per **FRF**",

@@ -469,7 +469,7 @@ def get_charts():
                     "Different from **Sanctioned Limit** (total exposure bank can take) — DP calculated based on primary security less margin as on a particular date",
                     "All accounts kept within both DP and sanctioned limit at all times",
                     "DP based on current stock statement — stock statements relied upon should **not** be older than **three months**; older → outstanding deemed irregular",
-                    "Stock audit for accounts having funded exposure of more than **₹5 crores**",
+                    "Stock audit for accounts having funded exposure of more than **Rs.5 crores**",
                     "Special consideration to proper reporting of **sundry creditors** for calculating DP",
                 ],
             },
@@ -503,7 +503,7 @@ def get_charts():
                     "Checking compliance with RBI norms including classification & provisioning",
                     "Carrying out appropriate analytical procedures",
                 ],
-                "note": "Examine **all large advances** (e.g. year-end balance > ₹10 crore or 10% of aggregate year-end advances of branch, whichever less); problem accounts in detail; sampling for others based on IC efficacy",
+                "note": "Examine **all large advances** (e.g. year-end balance > Rs.10 crore or 10% of aggregate year-end advances of branch, whichever less); problem accounts in detail; sampling for others based on IC efficacy",
             },
         ),
         ChartPage(

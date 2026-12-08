@@ -730,7 +730,7 @@ def get_charts():
                 "main": "Companies (Auditor's Report) Order, 2020 — under Sec. **143(11)**",
                 "subs": [
                     "Applies to every company incl. foreign company **except**: banking; insurance; Sec. 8 licensed; OPC; small company",
-                    "Also except private company (not subsidiary/holding of public co.) with paid-up capital & reserves ≤ ` 1 crore, borrowings ≤ ` 1 crore at any time, and total revenue ≤ ` 10 crore during the FY",
+                    "Also except private company (not subsidiary/holding of public co.) with paid-up capital & reserves ≤ Rs. 1 crore, borrowings ≤ Rs. 1 crore at any time, and total revenue ≤ Rs. 10 crore during the FY",
                     "Report under Sec. 143 shall contain matters in paragraphs 3 & 4 as applicable",
                     "**Not** applicable to auditor's report on consolidated FS except clause (xxi) of para 3",
                 ],
@@ -754,7 +754,7 @@ def get_charts():
                     {
                         "heading": "(ii)–(iv)",
                         "items": [
-                            "(ii) Inventory PV; ≥10% discrepancies; WC limits > ` 5 cr — quarterly returns vs books",
+                            "(ii) Inventory PV; ≥10% discrepancies; WC limits > Rs. 5 cr — quarterly returns vs books",
                             "(iii) Investments, guarantees, loans/advances — aggregates, terms, overdue, evergreening, demand loans",
                             "(iv) Compliance with Sec. **185 & 186**",
                         ],
